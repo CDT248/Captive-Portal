@@ -7,53 +7,98 @@
 <title>WebSpace</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#090d16;color:#f1f3fa;min-height:100vh}
-header{height:62px;background:#101622;border-bottom:1px solid #202a3b;display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:5}
-.brand{font-size:22px;font-weight:800;color:#9b91ff;letter-spacing:.3px}
-button,input,select{font:inherit}
-button{cursor:pointer;border:0}
-.login{background:#7065ed;color:white;padding:10px 17px;border-radius:8px}
-.logout{background:#38212a;color:#ff929d;padding:10px 15px;border-radius:8px}
-main{max-width:1150px;margin:auto;padding:25px 5%}
-.toolbar{display:flex;gap:9px;margin-bottom:20px;flex-wrap:wrap}
-.search,.filter{background:#131c2a;color:#f1f3fa;border:1px solid #273247;padding:12px;border-radius:9px;outline:none}
-.search{flex:1;min-width:150px}
-.filter{min-width:115px}
-.search:focus,.filter:focus,.field:focus{border-color:#8377ff}
-.add{background:#7065ed;color:white;padding:11px 15px;border-radius:9px}
-.section{display:flex;align-items:center;justify-content:space-between;margin:17px 0 14px}
-.section h3{font-size:16px}
-.count{font-size:12px;color:#8994a8}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
-.card{background:#131c2a;border:1px solid #222e42;border-radius:12px;padding:16px 9px;text-align:center;cursor:pointer;transition:.2s;min-width:0}
-.card:hover{border-color:#7469e9;background:#192338;transform:translateY(-2px)}
-.card img{width:45px;height:45px;object-fit:contain;border-radius:10px;background:#fff;padding:4px}
-.card h4{font-size:13px;margin-top:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.card p{font-size:10px;color:#8994a8;margin-top:5px}
-.card.off{opacity:.4}
-.actions{display:flex;justify-content:center;gap:5px;margin-top:12px}
-.actions button{font-size:10px;padding:7px 8px;border-radius:6px}
-.edit{background:#292a50;color:#b8b1ff}
-.del{background:#42232c;color:#ff9aa5}
-.empty{grid-column:1/-1;text-align:center;padding:50px;color:#7f8ba0}
+body{
+ background:#080c14;color:#f5f6fc;
+ font-family:Arial,sans-serif;min-height:100vh
+}
+header{
+ height:65px;background:#101725;
+ border-bottom:1px solid #202b3d;
+ display:flex;align-items:center;justify-content:space-between;
+ padding:0 5%;position:sticky;top:0;z-index:5
+}
+.brand{font-size:23px;font-weight:800;color:#9b8cff}
+button{cursor:pointer;border:0;font:inherit}
+.login{background:#7164ed;color:white;padding:10px 17px;border-radius:9px}
+.logout{background:#38212b;color:#ff9aa5;padding:10px 15px;border-radius:9px}
+main{max-width:1200px;margin:auto;padding:27px 5%}
+.section{
+ display:flex;align-items:center;justify-content:space-between;
+ margin-bottom:19px
+}
+.section h2{font-size:19px}
+.count{font-size:12px;color:#8490a5}
+.add{background:#7164ed;color:white;padding:10px 15px;border-radius:8px}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fill,minmax(145px,1fr));
+ gap:14px
+}
+.card{
+ background:linear-gradient(145deg,#172236,#111a29);
+ border:1px solid #25334a;border-radius:15px;
+ padding:17px 10px;text-align:center;
+ cursor:pointer;transition:.22s;position:relative;
+ min-width:0
+}
+.card:hover{
+ transform:translateY(-4px);
+ border-color:#8174ff;
+ box-shadow:0 9px 25px #0005
+}
+.logo{
+ width:53px;height:53px;object-fit:contain;
+ border-radius:14px;background:white;padding:6px;
+ box-shadow:0 4px 12px #0003
+}
+.card h3{
+ font-size:13px;margin-top:12px;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+}
+.card p{font-size:10px;color:#929eb3;margin-top:6px}
+.tag{
+ display:inline-block;background:#28284c;color:#bdb6ff;
+ padding:5px 9px;border-radius:20px;font-size:9px;margin-top:10px
+}
+.actions{
+ display:flex;justify-content:center;gap:5px;
+ margin-top:13px;flex-wrap:wrap
+}
+.actions button{font-size:10px;padding:7px 9px;border-radius:6px}
+.edit{background:#292c50;color:#bcb5ff}
+.del{background:#45232c;color:#ff9ba6}
+.off{opacity:.4}
 .hidden{display:none!important}
-.modal-bg{position:fixed;inset:0;background:#000b;z-index:20;display:flex;align-items:center;justify-content:center;padding:15px}
-.modal{width:100%;max-width:390px;max-height:90vh;overflow:auto;background:#151e2d;border:1px solid #303b50;padding:22px;border-radius:15px}
+.empty{grid-column:1/-1;text-align:center;padding:60px;color:#8590a4}
+.modal-bg{
+ position:fixed;inset:0;background:#000b;z-index:20;
+ display:flex;align-items:center;justify-content:center;padding:15px
+}
+.modal{
+ background:#151f30;border:1px solid #30405a;
+ width:100%;max-width:390px;padding:23px;
+ border-radius:16px;max-height:90vh;overflow:auto
+}
 .modal h3{margin-bottom:18px}
 .group{margin-bottom:13px}
-.group label{display:block;font-size:12px;margin-bottom:6px;color:#b9c3d3;font-weight:bold}
-.field{width:100%;background:#0c1421;color:white;border:1px solid #303c50;padding:12px;border-radius:8px;outline:none}
+.group label{display:block;font-size:12px;color:#b9c4d5;margin-bottom:6px}
+.field{
+ width:100%;padding:12px;background:#0b1422;color:white;
+ border:1px solid #30405a;border-radius:8px;outline:none
+}
+.field:focus{border-color:#8377ff}
 .buttons{display:flex;gap:9px;margin-top:18px}
 .buttons button{flex:1;padding:11px;border-radius:8px}
-.save{background:#7065ed;color:white}
-.cancel{background:#293446;color:#d9deea}
-.error{font-size:12px;color:#ff8592;margin-top:8px}
-footer{text-align:center;padding:30px;color:#66748a;font-size:11px}
+.save{background:#7164ed;color:white}
+.cancel{background:#293649;color:#e2e7f0}
+.error{color:#ff929d;font-size:12px;margin-top:8px}
+footer{text-align:center;padding:30px;color:#59677c;font-size:11px}
 @media(max-width:480px){
-header{padding:0 4%}
-main{padding:22px 4%}
-.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.card{padding:14px 7px}
+ header{padding:0 4%;height:60px}
+ main{padding:23px 4%}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+ .card{padding:15px 8px}
+ .logo{width:49px;height:49px}
 }
 </style>
 </head>
@@ -67,23 +112,18 @@ main{padding:22px 4%}
 </header>
 
 <main>
- <div class="toolbar">
-  <input class="search" id="search" placeholder="🔍 Search..." oninput="render()">
-  <select class="filter" id="filter" onchange="render()">
-   <option value="all">All</option>
-  </select>
-  <button id="addBtn" class="add hidden" onclick="openForm()">+ Add</button>
- </div>
-
  <div class="section">
-  <h3 id="heading">All Websites</h3>
-  <span class="count" id="count">20 Websites</span>
+  <h2>Movie Websites</h2>
+  <div style="display:flex;align-items:center;gap:10px">
+   <span class="count" id="count"></span>
+   <button id="addBtn" class="add hidden" onclick="openForm()">+ Add</button>
+  </div>
  </div>
 
  <div class="grid" id="grid"></div>
 </main>
 
-<footer>WebSpace · Personal Website Library</footer>
+<footer>WebSpace · Demo Version</footer>
 
 <!-- LOGIN -->
 <div class="modal-bg hidden" id="loginModal">
@@ -103,28 +143,33 @@ main{padding:22px 4%}
  </div>
 </div>
 
-<!-- ADD / EDIT -->
+<!-- WEBSITE FORM -->
 <div class="modal-bg hidden" id="formModal">
  <div class="modal">
   <h3 id="formTitle">Add Website</h3>
   <form onsubmit="save(event)">
    <input type="hidden" id="editId">
+
    <div class="group">
-    <label>Website Name *</label>
-    <input class="field" id="name" placeholder="Website name" required>
+    <label>Website Name</label>
+    <input class="field" id="name" required placeholder="Website name">
    </div>
+
    <div class="group">
-    <label>Website URL *</label>
-    <input class="field" id="url" type="url" placeholder="https://example.com" required>
+    <label>Website URL</label>
+    <input class="field" id="url" type="url" required placeholder="https://example.com">
    </div>
+
    <div class="group">
     <label>Custom Logo URL (Optional)</label>
-    <input class="field" id="logo" type="url" placeholder="Logo image URL">
+    <input class="field" id="logo" type="url" placeholder="Logo URL">
    </div>
+
    <div class="group">
     <label>Category</label>
-    <input class="field" id="category" placeholder="Movies, Tools, AI...">
+    <input class="field" id="category" placeholder="Movies">
    </div>
+
    <div class="group">
     <label>Status</label>
     <select class="field" id="status">
@@ -132,6 +177,7 @@ main{padding:22px 4%}
      <option value="inactive">Inactive</option>
     </select>
    </div>
+
    <div class="buttons">
     <button type="button" class="cancel" onclick="hideForm()">Cancel</button>
     <button class="save">Save</button>
@@ -142,29 +188,29 @@ main{padding:22px 4%}
 
 <script>
 const PASSWORD="12345";
-const KEY="webspace_dark_library_v2";
+const KEY="webspace_movies_collection_v3";
 
-const defaults=[
- ["Netflix","https://www.netflix.com","Movies"],
- ["Prime Video","https://www.primevideo.com","Movies"],
- ["Disney+","https://www.disneyplus.com","Movies"],
- ["Apple TV+","https://tv.apple.com","Movies"],
- ["Hulu","https://www.hulu.com","Movies"],
- ["Max","https://www.max.com","Movies"],
- ["Paramount+","https://www.paramountplus.com","Movies"],
- ["Peacock","https://www.peacocktv.com","Movies"],
- ["YouTube Movies","https://www.youtube.com/movies","Movies"],
- ["Tubi","https://tubitv.com","Movies"],
- ["Pluto TV","https://pluto.tv","Movies"],
- ["The Roku Channel","https://therokuchannel.roku.com","Movies"],
- ["Plex","https://watch.plex.tv","Movies"],
- ["Kanopy","https://www.kanopy.com","Movies"],
- ["Hoopla","https://www.hoopladigital.com","Movies"],
- ["IMDb","https://www.imdb.com","Movie Info"],
- ["Rotten Tomatoes","https://www.rottentomatoes.com","Movie Info"],
- ["Letterboxd","https://letterboxd.com","Movie Info"],
- ["JustWatch","https://www.justwatch.com","Movie Search"],
- ["TMDB","https://www.themoviedb.org","Movie Info"]
+const defaultSites=[
+ ["Bongo","https://www.bongobd.com","Movie Platform"],
+ ["Bongo Official YouTube","https://www.youtube.com/@Bongo-BD","Official Channel"],
+ ["Bongo Movies","https://www.youtube.com/results?search_query=Bongo+Movies+official","Movie Channel"],
+ ["G Series Bangla Movies","https://www.youtube.com/@GSeriesBanglaMovies","Official Channel"],
+ ["Anupam Movies","https://www.youtube.com/@AnupamMovies","Official Channel"],
+ ["Laser Vision","https://www.laservisionbd.com/","Movie Platform"],
+ ["Eagle Music","https://www.eaglemusicbd.com/","Movie Platform"],
+ ["Tiger Media","https://www.youtube.com/@TigerMediaOfficial","Official Channel"],
+ ["Jaaz Multimedia","https://www.youtube.com/jaazmultimediafilm","Film Production"],
+ ["Cinemawala","https://www.youtube.com/@cinemawalabd","Official Channel"],
+ ["CD Vision Plus","https://www.youtube.com/results?search_query=CD+Vision+Plus+official+Bangla+movies","Official Channel Search"],
+ ["CD Choice Movies","https://www.youtube.com/results?search_query=CD+Choice+official+Bangla+movies","Official Channel Search"],
+ ["SB Cinema Hall","https://www.youtube.com/results?search_query=SB+Cinema+Hall+Bangla+movies+official","Movie Channel Search"],
+ ["Bangla Movie Archive","https://www.youtube.com/results?search_query=Bangladesh+official+classic+full+movies","Movie Search"],
+ ["Bangla Cinema","https://www.youtube.com/results?search_query=Bangladeshi+official+full+movie","Movie Search"],
+ ["Bioscope","https://www.youtube.com/results?search_query=Bioscope+Bangladesh+official+movies","Platform Search"],
+ ["Toffee","https://toffeelive.com/","Streaming Platform"],
+ ["DeeptoPlay","https://www.deeptoplay.com/","Streaming Platform"],
+ ["RTV Movies","https://www.youtube.com/results?search_query=RTV+Bangladesh+official+movies","Movie Search"],
+ ["Bangla Movie Official","https://www.youtube.com/results?search_query=Bangladesh+film+production+house+official+full+movie","Movie Search"]
 ];
 
 let sites=[];
@@ -172,94 +218,86 @@ let admin=false;
 
 function load(){
  try{
-  const saved=localStorage.getItem(KEY);
+  let saved=localStorage.getItem(KEY);
   if(saved!==null){
    sites=JSON.parse(saved);
    if(!Array.isArray(sites))sites=[];
   }else{
-   sites=defaults.map((x,i)=>({
-    id:"movie"+i,
-    name:x[0],
-    url:x[1],
-    category:x[2],
-    logo:"",
-    status:"active"
+   sites=defaultSites.map((s,i)=>({
+    id:"movie_"+i,
+    name:s[0],url:s[1],category:s[2],
+    logo:"",status:"active"
    }));
    store();
   }
  }catch(e){sites=[]}
 }
+
 function store(){
  localStorage.setItem(KEY,JSON.stringify(sites));
 }
+
 function esc(s){
  return String(s??"").replace(/[&<>"']/g,c=>({
  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  })[c]);
 }
+
 function validUrl(s){
  try{
   let u=new URL(s);
   return ["http:","https:"].includes(u.protocol)?u.href:"";
  }catch(e){return ""}
 }
+
 function autoLogo(url){
  try{
+  let domain=new URL(url).hostname;
   return "https://www.google.com/s2/favicons?domain="+
-  encodeURIComponent(new URL(url).hostname)+"&sz=128";
+   encodeURIComponent(domain)+"&sz=128";
  }catch(e){return ""}
 }
 
 function render(){
- let q=document.getElementById("search").value.toLowerCase();
- let filter=document.getElementById("filter");
- let old=filter.value;
- let cats=[...new Set(sites.map(s=>s.category).filter(Boolean))];
-
- filter.innerHTML='<option value="all">All</option>'+
- cats.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("");
- filter.value=cats.includes(old)?old:"all";
-
- let selected=filter.value;
-
- let list=sites.filter(s=>
- (admin||s.status==="active")&&
- (s.name+" "+s.url+" "+s.category).toLowerCase().includes(q)&&
- (selected==="all"||s.category===selected)
- );
-
+ let list=sites.filter(s=>admin||s.status==="active");
  document.getElementById("count").textContent=list.length+" Websites";
- document.getElementById("heading").textContent=
- selected==="all"?"All Websites":selected;
  document.getElementById("addBtn").classList.toggle("hidden",!admin);
 
- const grid=document.getElementById("grid");
+ let grid=document.getElementById("grid");
+
  if(!list.length){
-  grid.innerHTML='<div class="empty">No websites found</div>';
+  grid.innerHTML='<div class="empty">No websites available</div>';
   return;
  }
 
  grid.innerHTML=list.map(s=>`
  <div class="card ${s.status==="inactive"?"off":""}" onclick="openSite('${s.id}')">
-  <img src="${esc(s.logo||autoLogo(s.url))}" alt="${esc(s.name)} logo"
-  onerror="this.onerror=null;this.src='https://www.google.com/s2/favicons?domain=example.com&sz=128'">
-  <h4>${esc(s.name)}</h4>
+  <img class="logo"
+   src="${esc(s.logo||autoLogo(s.url))}"
+   alt="${esc(s.name)}"
+   onerror="this.onerror=null;this.src='https://www.google.com/s2/favicons?domain=example.com&sz=128'">
+
+  <h3>${esc(s.name)}</h3>
   <p>${esc(s.category||"Website")}</p>
+  <span class="tag">${s.status==="active"?"Active":"Inactive"}</span>
+
   ${admin?`
   <div class="actions" onclick="event.stopPropagation()">
    <button class="edit" onclick="editSite('${s.id}')">Edit</button>
-   <button class="edit" onclick="toggle('${s.id}')">${s.status==="active"?"Off":"On"}</button>
-   <button class="del" onclick="removeSite('${s.id}')">Del</button>
+   <button class="edit" onclick="toggle('${s.id}')">
+    ${s.status==="active"?"Off":"On"}
+   </button>
+   <button class="del" onclick="removeSite('${s.id}')">Delete</button>
   </div>`:""}
- </div>`).join("");
+ </div>
+ `).join("");
 }
 
 function openSite(id){
  let s=sites.find(x=>x.id===id);
- if(s&&s.status==="active"){
-  let url=validUrl(s.url);
-  if(url)window.open(url,"_blank","noopener,noreferrer");
- }
+ if(!s||s.status!=="active")return;
+ let url=validUrl(s.url);
+ if(url)window.open(url,"_blank","noopener,noreferrer");
 }
 
 function showLogin(){
@@ -270,22 +308,24 @@ function showLogin(){
 function hideLogin(){
  document.getElementById("loginModal").classList.add("hidden");
 }
+
 function login(e){
  e.preventDefault();
  if(document.getElementById("pass").value===PASSWORD){
   admin=true;
   hideLogin();
   document.getElementById("account").innerHTML=
-  '<button class="logout" onclick="logout()">Logout</button>';
+   '<button class="logout" onclick="logout()">Logout</button>';
   render();
  }else{
   document.getElementById("error").textContent="Incorrect password!";
  }
 }
+
 function logout(){
  admin=false;
  document.getElementById("account").innerHTML=
- '<button class="login" onclick="showLogin()">Login</button>';
+  '<button class="login" onclick="showLogin()">Login</button>';
  render();
 }
 
@@ -296,9 +336,11 @@ function openForm(){
  document.querySelector("#formModal form").reset();
  document.getElementById("formModal").classList.remove("hidden");
 }
+
 function hideForm(){
  document.getElementById("formModal").classList.add("hidden");
 }
+
 function save(e){
  e.preventDefault();
  if(!admin)return;
@@ -309,14 +351,14 @@ function save(e){
  let logo=logoInput?validUrl(logoInput):"";
 
  if(!url){alert("Enter a valid website URL");return}
- if(logoInput&&!logo){alert("Enter a valid logo URL");return}
+ if(logoInput&&!logo){alert("Invalid Logo URL");return}
 
  let data={
   id:id||Date.now().toString(),
   name:document.getElementById("name").value.trim(),
   url:url,
   logo:logo,
-  category:document.getElementById("category").value.trim()||"General",
+  category:document.getElementById("category").value.trim()||"Website",
   status:document.getElementById("status").value
  };
 
@@ -327,6 +369,7 @@ function save(e){
  hideForm();
  render();
 }
+
 function editSite(id){
  if(!admin)return;
  let s=sites.find(x=>x.id===id);
@@ -339,9 +382,9 @@ function editSite(id){
  document.getElementById("logo").value=s.logo||"";
  document.getElementById("category").value=s.category||"";
  document.getElementById("status").value=s.status;
-
  document.getElementById("formModal").classList.remove("hidden");
 }
+
 function toggle(id){
  if(!admin)return;
  sites=sites.map(s=>s.id===id?
@@ -349,6 +392,7 @@ function toggle(id){
  store();
  render();
 }
+
 function removeSite(id){
  if(!admin)return;
  if(confirm("Delete this website?")){
@@ -363,8 +407,12 @@ document.querySelectorAll(".modal-bg").forEach(m=>{
   if(e.target===m)m.classList.add("hidden");
  });
 });
+
 document.addEventListener("keydown",e=>{
- if(e.key==="Escape"){hideLogin();hideForm()}
+ if(e.key==="Escape"){
+  hideLogin();
+  hideForm();
+ }
 });
 
 load();
