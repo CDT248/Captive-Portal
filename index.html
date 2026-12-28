@@ -1,681 +1,573 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>WiFi Login</title>
-
-<link rel="icon"
-href="https://cdn-icons-png.flaticon.com/128/16470/16470836.png">
-
+<title>My Website Library</title>
 <style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
+:root {
+  --bg:#f5f7fb;
+  --card:#ffffff;
+  --text:#172033;
+  --muted:#788398;
+  --primary:#635bff;
+  --border:#e8ebf2;
+  --sidebar:#171b2d;
 }
-
-:root{
-    --green:#087f5b;
-    --green2:#12b886;
-    --dark:#063c2e;
-    --bg:#f4faf7;
-    --text:#183f35;
-    --muted:#71827c;
-    --danger:#e03131;
-    --success:#087f5b;
-    --border:#dce9e4;
-}
-
+*{box-sizing:border-box;margin:0;padding:0}
 body{
-    min-height:100vh;
-    font-family:Inter,Arial,sans-serif;
-    background:
-        radial-gradient(circle at 10% 10%,rgba(18,184,134,.16),transparent 30%),
-        radial-gradient(circle at 90% 90%,rgba(8,127,91,.13),transparent 30%),
-        linear-gradient(135deg,#f4faf7,#ffffff);
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    padding:20px;
-    color:var(--text);
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
 }
-
-/* =========================
-   CONTAINER
-========================= */
-
-.portal{
-    width:100%;
-    max-width:430px;
+button,input,select{font:inherit}
+button{cursor:pointer;border:0}
+.header{
+  height:72px;background:var(--card);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 5%;position:sticky;top:0;z-index:10;
 }
-
-/* =========================
-   CARD
-========================= */
-
-.card{
-    background:rgba(255,255,255,.97);
-    border:1px solid rgba(8,127,91,.12);
-    border-radius:28px;
-    padding:34px 30px 28px;
-    box-shadow:
-        0 25px 70px rgba(6,60,46,.12),
-        0 5px 20px rgba(6,60,46,.06);
-
-    animation:showCard .5s ease;
+.brand{font-size:21px;font-weight:800;display:flex;align-items:center;gap:10px}
+.brand-icon{
+  background:var(--primary);color:white;
+  width:37px;height:37px;border-radius:11px;
+  display:grid;place-items:center;
 }
-
-@keyframes showCard{
-    from{
-        opacity:0;
-        transform:translateY(20px) scale(.98);
-    }
-    to{
-        opacity:1;
-        transform:translateY(0) scale(1);
-    }
-}
-
-/* =========================
-   LOGO
-========================= */
-
-.logo{
-    width:78px;
-    height:78px;
-    margin:0 auto 18px;
-    border-radius:23px;
-
-    display:flex;
-    align-items:center;
-    justify-content:center;
-
-    background:linear-gradient(
-        135deg,
-        var(--green),
-        var(--green2)
-    );
-
-    box-shadow:
-        0 12px 28px rgba(8,127,91,.25);
-}
-
-.logo img{
-    width:48px;
-    height:48px;
-    object-fit:contain;
-    filter:brightness(0) invert(1);
-}
-
-/* =========================
-   TITLE
-========================= */
-
-.title{
-    text-align:center;
-    font-size:29px;
-    font-weight:800;
-    color:var(--dark);
-    letter-spacing:-.6px;
-}
-
-.subtitle{
-    text-align:center;
-    margin-top:8px;
-    color:var(--muted);
-    font-size:14px;
-    line-height:1.6;
-}
-
-/* =========================
-   ONLINE STATUS
-========================= */
-
-.status{
-    margin:21px 0 24px;
-
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    gap:8px;
-
-    color:var(--green);
-    font-size:13px;
-    font-weight:700;
-}
-
-.status-dot{
-    width:9px;
-    height:9px;
-    border-radius:50%;
-    background:#20c997;
-
-    box-shadow:
-        0 0 0 5px rgba(32,201,151,.12);
-}
-
-/* =========================
-   LABEL
-========================= */
-
-.form-group{
-    margin-bottom:17px;
-}
-
-label{
-    display:block;
-    margin-bottom:8px;
-
-    font-size:13px;
-    font-weight:700;
-    color:var(--text);
-}
-
-/* =========================
-   VOUCHER INPUT
-========================= */
-
-.input-wrap{
-    position:relative;
-}
-
-.input-icon{
-    position:absolute;
-    left:16px;
-    top:50%;
-    transform:translateY(-50%);
-
-    font-size:18px;
-    pointer-events:none;
-}
-
-input{
-    width:100%;
-    height:55px;
-
-    border:1px solid var(--border);
-    border-radius:15px;
-
-    background:#fbfdfc;
-
-    outline:none;
-
-    padding:0 16px 0 48px;
-
-    font-size:16px;
-    font-weight:600;
-
-    color:var(--text);
-
-    letter-spacing:.8px;
-
-    transition:.2s;
-}
-
-input::placeholder{
-    color:#9aaba5;
-    font-weight:400;
-    letter-spacing:0;
-}
-
-input:focus{
-    border-color:var(--green2);
-
-    background:white;
-
-    box-shadow:
-        0 0 0 4px rgba(18,184,134,.10);
-}
-
-/* =========================
-   INFO
-========================= */
-
-.info{
-    margin-top:8px;
-
-    display:flex;
-    gap:8px;
-
-    color:#71827c;
-
-    font-size:11px;
-    line-height:1.5;
-}
-
-/* =========================
-   LOGIN BUTTON
-========================= */
-
 .login-btn{
-    width:100%;
-    height:54px;
-
-    margin-top:5px;
-
-    border:0;
-    border-radius:15px;
-
-    background:
-        linear-gradient(
-            135deg,
-            var(--green),
-            var(--green2)
-        );
-
-    color:white;
-
-    font-size:15px;
-    font-weight:800;
-
-    cursor:pointer;
-
-    box-shadow:
-        0 10px 25px rgba(8,127,91,.23);
-
-    transition:.2s;
+  background:var(--primary);color:white;
+  padding:11px 19px;border-radius:9px;font-weight:600;
 }
-
-.login-btn:hover{
-    transform:translateY(-1px);
-
-    box-shadow:
-        0 14px 30px rgba(8,127,91,.28);
+.logout-btn{background:#fff0f0;color:#e34b4b;padding:10px 15px;border-radius:8px}
+.container{max-width:1250px;margin:auto;padding:35px 5%}
+.hero{margin-bottom:28px}
+.hero h1{font-size:32px;margin-bottom:9px}
+.hero p{color:var(--muted);line-height:1.6}
+.toolbar{
+  display:flex;gap:12px;flex-wrap:wrap;
+  align-items:center;margin:25px 0;
 }
-
-.login-btn:active{
-    transform:translateY(1px);
+.search{
+  flex:1;min-width:200px;background:var(--card);
+  border:1px solid var(--border);border-radius:10px;
+  padding:13px 15px;outline:none;color:var(--text);
 }
-
-.login-btn.loading{
-    opacity:.7;
-    cursor:not-allowed;
+.search:focus,.field:focus{border-color:var(--primary)}
+.filter{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:13px;color:var(--text);
 }
-
-/* =========================
-   MESSAGE
-========================= */
-
-.message{
-    display:none;
-
-    margin-top:15px;
-
-    padding:12px 14px;
-
-    border-radius:12px;
-
-    text-align:center;
-
-    font-size:13px;
-    line-height:1.5;
+.stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:15px;margin:25px 0;
 }
-
-.message.error{
-    display:block;
-
-    background:#fff5f5;
-
-    color:var(--danger);
-
-    border:1px solid #ffc9c9;
+.stat{
+  background:var(--card);padding:19px;
+  border:1px solid var(--border);border-radius:13px;
 }
-
-.message.success{
-    display:block;
-
-    background:#ebfbee;
-
-    color:var(--success);
-
-    border:1px solid #b2f2bb;
+.stat small{color:var(--muted)}
+.stat h2{font-size:27px;margin-top:9px}
+.section-head{
+  display:flex;justify-content:space-between;
+  align-items:center;margin:28px 0 17px;gap:10px;
 }
-
-/* =========================
-   HELP BOX
-========================= */
-
-.help-box{
-    margin-top:18px;
-
-    padding:13px;
-
-    border-radius:13px;
-
-    background:#f5faf8;
-
-    text-align:center;
-
-    color:#71827c;
-
-    font-size:11px;
-
-    line-height:1.6;
+.section-head h2{font-size:20px}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:17px;
 }
-
-.help-box strong{
-    color:var(--green);
+.site-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:15px;padding:19px;
+  transition:.2s;position:relative;
 }
-
-/* =========================
-   FOOTER
-========================= */
-
-.footer{
-    text-align:center;
-
-    margin-top:20px;
-
-    color:#8b9c96;
-
-    font-size:12px;
-
-    line-height:1.7;
+.site-card:hover{transform:translateY(-3px);box-shadow:0 8px 25px #18213a12}
+.logo{
+  width:52px;height:52px;object-fit:contain;
+  border:1px solid var(--border);border-radius:13px;
+  padding:7px;background:white;
 }
-
-.footer strong{
-    color:var(--green);
+.site-top{display:flex;justify-content:space-between;align-items:center}
+.site-name{font-size:16px;font-weight:700;margin-top:17px;word-break:break-word}
+.site-url{
+  font-size:12px;color:var(--muted);margin-top:7px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
 }
-
-/* =========================
-   MOBILE
-========================= */
-
-@media(max-width:480px){
-
-    body{
-        padding:14px;
-    }
-
-    .card{
-        padding:28px 20px 24px;
-        border-radius:23px;
-    }
-
-    .logo{
-        width:70px;
-        height:70px;
-        border-radius:20px;
-    }
-
-    .logo img{
-        width:43px;
-        height:43px;
-    }
-
-    .title{
-        font-size:25px;
-    }
+.category-tag{
+  display:inline-block;background:#f0efff;color:var(--primary);
+  padding:5px 9px;border-radius:6px;font-size:11px;margin-top:13px;
 }
+.open-btn{
+  background:var(--primary);color:white;
+  border-radius:8px;padding:10px 13px;font-size:13px;
+  text-decoration:none;display:inline-block;margin-top:17px;
+}
+.fav{background:none;font-size:20px;color:#b4b8c4}
+.admin-actions{display:flex;gap:7px;margin-top:12px}
+.small-btn{padding:8px 11px;border-radius:7px;font-size:12px}
+.edit-btn{background:#eef0ff;color:#5550d8}
+.del-btn{background:#fff0f0;color:#df4545}
+.inactive{opacity:.55}
+.hidden{display:none!important}
+.empty{
+  text-align:center;padding:65px 15px;color:var(--muted);
+  background:var(--card);border:1px dashed var(--border);
+  border-radius:13px;
+}
+.empty div{font-size:35px;margin-bottom:10px}
+.add-main{background:var(--primary);color:white;padding:11px 16px;border-radius:9px}
+.modal-bg{
+  position:fixed;inset:0;background:#0008;
+  display:flex;align-items:center;justify-content:center;
+  padding:15px;z-index:30;
+}
+.modal{
+  width:100%;max-width:480px;background:var(--card);
+  border-radius:17px;padding:24px;max-height:90vh;overflow:auto;
+}
+.modal h2{margin-bottom:20px}
+.field-group{margin-bottom:15px}
+.field-group label{display:block;font-size:13px;font-weight:600;margin-bottom:7px}
+.field{
+  width:100%;padding:12px;border:1px solid var(--border);
+  border-radius:8px;outline:none;background:var(--card);color:var(--text);
+}
+.modal-actions{display:flex;gap:10px;margin-top:20px}
+.modal-actions button{flex:1;padding:12px;border-radius:8px}
+.save-btn{background:var(--primary);color:white}
+.cancel-btn{background:#eef0f5;color:#333}
+.login-box{max-width:380px}
+.login-box input{margin:10px 0}
+.error{color:#e34b4b;font-size:13px;margin-top:8px}
+.toast{
+  position:fixed;bottom:22px;left:50%;transform:translateX(-50%);
+  background:#202538;color:white;padding:12px 20px;
+  border-radius:9px;z-index:60;font-size:13px;
+}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:35px}
+@media(max-width:600px){
+ .header{padding:0 4%;height:65px}
+ .container{padding:25px 4%}
+ .hero h1{font-size:25px}
+ .stats{gap:8px}
+ .stat{padding:13px}
+ .stat h2{font-size:21px}
+ .stat small{font-size:11px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .site-card{padding:12px}
+ .site-name{font-size:14px}
+ .logo{width:43px;height:43px}
+ .admin-actions{flex-wrap:wrap}
+}
+@media(max-width:370px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
-
 <body>
 
-<div class="portal">
+<header class="header">
+  <div class="brand">
+    <div class="brand-icon">W</div>
+    Web Library
+  </div>
+  <div id="headerActions">
+    <button class="login-btn" onclick="openLogin()">Admin Login</button>
+  </div>
+</header>
 
-    <div class="card">
+<main class="container">
+  <div class="hero">
+    <h1>My Website Collection</h1>
+    <p>All your favourite websites in one place. Find, organize and access them easily.</p>
+  </div>
 
-        <!-- LOGO -->
-        <div class="logo">
-            <img
-                src="https://cdn-icons-png.flaticon.com/128/16470/16470836.png"
-                alt="WiFi">
-        </div>
-
-        <!-- TITLE -->
-        <h1 class="title">
-            WiFi Login
-        </h1>
-
-        <p class="subtitle">
-            Welcome to our network.<br>
-            Enter your voucher code to access the Internet.
-        </p>
-
-        <!-- STATUS -->
-        <div class="status">
-            <span class="status-dot"></span>
-            Network Connected
-        </div>
-
-        <!-- FORM -->
-        <form id="voucherForm">
-
-            <div class="form-group">
-
-                <label for="voucher">
-                    Voucher Code
-                </label>
-
-                <div class="input-wrap">
-
-                    <span class="input-icon">
-                        🎟️
-                    </span>
-
-                    <input
-                        type="text"
-                        id="voucher"
-                        name="voucher"
-                        placeholder="Enter your voucher code"
-                        autocomplete="off"
-                        autocapitalize="characters"
-                        spellcheck="false"
-                        required>
-
-                </div>
-
-                <div class="info">
-                    <span>ℹ️</span>
-
-                    <span>
-                        Enter the voucher code provided by your Internet provider.
-                    </span>
-                </div>
-
-            </div>
-
-            <!-- LOGIN -->
-            <button
-                type="submit"
-                class="login-btn"
-                id="loginBtn">
-
-                Connect to Internet
-
-            </button>
-
-            <!-- MESSAGE -->
-            <div
-                id="message"
-                class="message">
-            </div>
-
-        </form>
-
-        <!-- HELP -->
-        <div class="help-box">
-
-            🔐 Your voucher is used to authorize
-            your device on the network.
-
-            <br>
-
-            Need a voucher?
-            <strong>Contact your provider.</strong>
-
-        </div>
-
+  <div class="stats">
+    <div class="stat">
+      <small>Total Websites</small>
+      <h2 id="totalCount">0</h2>
     </div>
-
-    <!-- FOOTER -->
-    <div class="footer">
-
-        Powered by
-        <strong>Grow Up Communication</strong>
-
-        <br>
-
-        Fast • Stable • Reliable
-
+    <div class="stat">
+      <small>Active Websites</small>
+      <h2 id="activeCount">0</h2>
     </div>
+    <div class="stat">
+      <small>Categories</small>
+      <h2 id="categoryCount">0</h2>
+    </div>
+  </div>
 
+  <div class="toolbar">
+    <input class="search" id="searchInput" placeholder="🔍 Search websites..." oninput="render()">
+    <select class="filter" id="categoryFilter" onchange="render()">
+      <option value="all">All Categories</option>
+    </select>
+    <button class="add-main hidden" id="addButton" onclick="openWebsiteModal()">+ Add Website</button>
+  </div>
+
+  <div class="section-head">
+    <h2 id="sectionTitle">All Websites</h2>
+    <span id="resultCount" style="color:var(--muted);font-size:13px"></span>
+  </div>
+
+  <div class="grid" id="websiteGrid"></div>
+  <div id="emptyState" class="empty hidden">
+    <div>🌐</div>
+    <h3>No websites found</h3>
+    <p style="margin-top:8px">Add your first website or try another search.</p>
+  </div>
+</main>
+
+<footer>Personal Website Library · Demo Version</footer>
+
+<!-- LOGIN MODAL -->
+<div class="modal-bg hidden" id="loginModal">
+  <div class="modal login-box">
+    <h2>Admin Login</h2>
+    <p style="font-size:13px;color:var(--muted)">Login to manage your website collection.</p>
+    <form onsubmit="login(event)">
+      <div class="field-group">
+        <label>Admin Password</label>
+        <input class="field" type="password" id="passwordInput" placeholder="Enter password" required>
+      </div>
+      <div class="error" id="loginError"></div>
+      <div class="modal-actions">
+        <button type="button" class="cancel-btn" onclick="closeLogin()">Cancel</button>
+        <button type="submit" class="save-btn">Login</button>
+      </div>
+    </form>
+    <p style="font-size:11px;color:var(--muted);margin-top:15px">Demo password: 12345</p>
+  </div>
 </div>
 
+<!-- ADD / EDIT MODAL -->
+<div class="modal-bg hidden" id="websiteModal">
+  <div class="modal">
+    <h2 id="formTitle">Add New Website</h2>
+    <form onsubmit="saveWebsite(event)">
+      <input type="hidden" id="editId">
+
+      <div class="field-group">
+        <label>Website Name *</label>
+        <input class="field" id="siteName" placeholder="Example: Google" required>
+      </div>
+
+      <div class="field-group">
+        <label>Website URL *</label>
+        <input class="field" type="url" id="siteUrl" placeholder="https://example.com" required>
+      </div>
+
+      <div class="field-group">
+        <label>Custom Logo URL (Optional)</label>
+        <input class="field" type="url" id="siteLogo" placeholder="https://example.com/logo.png">
+        <small style="color:var(--muted);display:block;margin-top:6px">
+          Leave empty to automatically fetch website favicon.
+        </small>
+      </div>
+
+      <div class="field-group">
+        <label>Category</label>
+        <input class="field" id="siteCategory" list="categoryOptions" placeholder="Example: AI Tools">
+        <datalist id="categoryOptions"></datalist>
+      </div>
+
+      <div class="field-group">
+        <label>Description</label>
+        <input class="field" id="siteDescription" placeholder="Short description (optional)">
+      </div>
+
+      <div class="field-group">
+        <label>Status</label>
+        <select class="field" id="siteStatus">
+          <option value="active">Active</option>
+          <option value="inactive">Inactive</option>
+        </select>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="cancel-btn" onclick="closeWebsiteModal()">Cancel</button>
+        <button type="submit" class="save-btn">Save Website</button>
+      </div>
+    </form>
+  </div>
+</div>
 
 <script>
+const PASSWORD = "12345";
+const STORAGE_KEY = "my_website_library_v1";
 
-/* =========================================
-   ELEMENTS
-========================================= */
+let isAdmin = false;
+let websites = [];
 
-const form =
-    document.getElementById("voucherForm");
-
-const voucher =
-    document.getElementById("voucher");
-
-const button =
-    document.getElementById("loginBtn");
-
-const message =
-    document.getElementById("message");
-
-
-/* =========================================
-   SHOW MESSAGE
-========================================= */
-
-function showMessage(text,type){
-
-    message.textContent = text;
-
-    message.className =
-        "message " + type;
-
+function loadData(){
+  try{
+    websites = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    if(!Array.isArray(websites)) websites = [];
+  }catch(e){websites=[]}
 }
 
+function saveData(){
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(websites));
+}
 
-/* =========================================
-   FORMAT VOUCHER
-========================================= */
+function makeId(){
+  return Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+}
 
-voucher.addEventListener("input",function(){
+function safeUrl(url){
+  try{
+    const u = new URL(url);
+    return ["http:","https:"].includes(u.protocol) ? u.href : "";
+  }catch(e){return ""}
+}
 
-    this.value =
-        this.value
-        .replace(/\s+/g," ")
-        .trimStart();
+function autoLogo(url){
+  try{
+    const domain = new URL(url).hostname;
+    return "https://www.google.com/s2/favicons?domain="+encodeURIComponent(domain)+"&sz=128";
+  }catch(e){return ""}
+}
 
+function getLogo(site){
+  return site.logo || autoLogo(site.url);
+}
+
+function render(){
+  const search = document.getElementById("searchInput").value.toLowerCase();
+  const selected = document.getElementById("categoryFilter").value;
+
+  const active = websites.filter(w=>w.status==="active");
+  const categories = [...new Set(websites.map(w=>w.category).filter(Boolean))];
+
+  document.getElementById("totalCount").textContent=websites.length;
+  document.getElementById("activeCount").textContent=active.length;
+  document.getElementById("categoryCount").textContent=categories.length;
+
+  const filter = document.getElementById("categoryFilter");
+  const oldValue = filter.value;
+
+  filter.innerHTML='<option value="all">All Categories</option>'+
+    categories.map(c=>`<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join("");
+
+  if(categories.includes(oldValue)) filter.value=oldValue;
+  else filter.value="all";
+
+  document.getElementById("categoryOptions").innerHTML=
+    categories.map(c=>`<option value="${escapeHTML(c)}">`).join("");
+
+  const visible = websites.filter(w=>{
+    const isVisible = isAdmin || w.status==="active";
+    const matchesSearch = (w.name+" "+w.url+" "+w.category+" "+(w.description||"")).toLowerCase().includes(search);
+    const matchesCategory = selected==="all" || w.category===selected;
+    return isVisible && matchesSearch && matchesCategory;
+  });
+
+  document.getElementById("sectionTitle").textContent=
+    selected==="all"?"All Websites":selected;
+  document.getElementById("resultCount").textContent=visible.length+" results";
+
+  const grid=document.getElementById("websiteGrid");
+  const empty=document.getElementById("emptyState");
+
+  if(!visible.length){
+    grid.innerHTML="";
+    empty.classList.remove("hidden");
+    return;
+  }
+  empty.classList.add("hidden");
+
+  grid.innerHTML=visible.map(w=>{
+    const logo=getLogo(w);
+    return `
+      <div class="site-card ${w.status==="inactive"?"inactive":""}">
+        <div class="site-top">
+          <img class="logo"
+            src="${escapeHTML(logo)}"
+            alt="Logo"
+            onerror="this.onerror=null;this.src='https://www.google.com/s2/favicons?domain=example.com&sz=128'">
+          <button class="fav" title="Favorite" onclick="toggleFavorite('${w.id}')">
+            ${w.favorite?"★":"☆"}
+          </button>
+        </div>
+        <div class="site-name">${escapeHTML(w.name)}</div>
+        <div class="site-url">${escapeHTML(w.url)}</div>
+        ${w.category?`<span class="category-tag">${escapeHTML(w.category)}</span>`:""}
+        ${w.description?`<p style="font-size:12px;color:var(--muted);margin-top:10px">${escapeHTML(w.description)}</p>`:""}
+        <div>
+          ${w.status==="inactive"&&isAdmin?'<span style="font-size:11px;color:#dc7777">Inactive</span>':""}
+          <a class="open-btn" href="${escapeHTML(w.url)}" target="_blank" rel="noopener noreferrer">Open Website ↗</a>
+        </div>
+        ${isAdmin?`
+        <div class="admin-actions">
+          <button class="small-btn edit-btn" onclick="editWebsite('${w.id}')">Edit</button>
+          <button class="small-btn edit-btn" onclick="toggleStatus('${w.id}')">
+            ${w.status==="active"?"Deactivate":"Activate"}
+          </button>
+          <button class="small-btn del-btn" onclick="deleteWebsite('${w.id}')">Delete</button>
+        </div>`:""}
+      </div>`;
+  }).join("");
+}
+
+function escapeHTML(value){
+  return String(value??"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
+}
+
+function openLogin(){
+  document.getElementById("loginModal").classList.remove("hidden");
+  document.getElementById("passwordInput").value="";
+  document.getElementById("loginError").textContent="";
+}
+function closeLogin(){
+  document.getElementById("loginModal").classList.add("hidden");
+}
+function login(e){
+  e.preventDefault();
+  if(document.getElementById("passwordInput").value===PASSWORD){
+    isAdmin=true;
+    closeLogin();
+    updateAdminUI();
+    render();
+    toast("Admin login successful!");
+  }else{
+    document.getElementById("loginError").textContent="Incorrect password!";
+  }
+}
+function logout(){
+  isAdmin=false;
+  updateAdminUI();
+  render();
+  toast("Logged out");
+}
+function updateAdminUI(){
+  const header=document.getElementById("headerActions");
+  header.innerHTML=isAdmin?
+    `<button class="logout-btn" onclick="logout()">Logout</button>`:
+    `<button class="login-btn" onclick="openLogin()">Admin Login</button>`;
+  document.getElementById("addButton").classList.toggle("hidden",!isAdmin);
+}
+
+function openWebsiteModal(){
+  if(!isAdmin)return;
+  document.getElementById("formTitle").textContent="Add New Website";
+  document.getElementById("editId").value="";
+  document.querySelector("#websiteModal form").reset();
+  document.getElementById("websiteModal").classList.remove("hidden");
+}
+function closeWebsiteModal(){
+  document.getElementById("websiteModal").classList.add("hidden");
+}
+
+function saveWebsite(e){
+  e.preventDefault();
+  if(!isAdmin)return;
+
+  const name=document.getElementById("siteName").value.trim();
+  const url=safeUrl(document.getElementById("siteUrl").value.trim());
+  const logoInput=document.getElementById("siteLogo").value.trim();
+  const logo=logoInput?safeUrl(logoInput):"";
+
+  if(!url){toast("Please enter a valid HTTP/HTTPS website URL");return}
+  if(logoInput&&!logo){toast("Invalid logo URL");return}
+
+  const id=document.getElementById("editId").value;
+  const data={
+    id:id||makeId(),
+    name,
+    url,
+    logo,
+    category:document.getElementById("siteCategory").value.trim()||"General",
+    description:document.getElementById("siteDescription").value.trim(),
+    status:document.getElementById("siteStatus").value,
+    favorite:id?(websites.find(w=>w.id===id)?.favorite||false):false
+  };
+
+  if(id){
+    websites=websites.map(w=>w.id===id?data:w);
+    toast("Website updated!");
+  }else{
+    websites.push(data);
+    toast("Website added!");
+  }
+
+  saveData();
+  closeWebsiteModal();
+  render();
+}
+
+function editWebsite(id){
+  const w=websites.find(x=>x.id===id);
+  if(!w||!isAdmin)return;
+
+  document.getElementById("formTitle").textContent="Edit Website";
+  document.getElementById("editId").value=w.id;
+  document.getElementById("siteName").value=w.name;
+  document.getElementById("siteUrl").value=w.url;
+  document.getElementById("siteLogo").value=w.logo||"";
+  document.getElementById("siteCategory").value=w.category||"";
+  document.getElementById("siteDescription").value=w.description||"";
+  document.getElementById("siteStatus").value=w.status||"active";
+
+  document.getElementById("websiteModal").classList.remove("hidden");
+}
+
+function deleteWebsite(id){
+  if(!isAdmin)return;
+  const w=websites.find(x=>x.id===id);
+  if(!w)return;
+  if(confirm("Delete "+w.name+"?")){
+    websites=websites.filter(x=>x.id!==id);
+    saveData();
+    render();
+    toast("Website deleted");
+  }
+}
+
+function toggleStatus(id){
+  if(!isAdmin)return;
+  websites=websites.map(w=>w.id===id?
+    {...w,status:w.status==="active"?"inactive":"active"}:w);
+  saveData();
+  render();
+  toast("Website status updated");
+}
+
+function toggleFavorite(id){
+  websites=websites.map(w=>w.id===id?{...w,favorite:!w.favorite}:w);
+  saveData();
+  render();
+}
+
+function toast(message){
+  const old=document.querySelector(".toast");
+  if(old)old.remove();
+  const el=document.createElement("div");
+  el.className="toast";
+  el.textContent=message;
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),2300);
+}
+
+// Close modal when clicking outside
+document.querySelectorAll(".modal-bg").forEach(modal=>{
+  modal.addEventListener("click",e=>{
+    if(e.target===modal)modal.classList.add("hidden");
+  });
 });
 
-
-/* =========================================
-   LOGIN
-========================================= */
-
-form.addEventListener("submit",function(event){
-
-    event.preventDefault();
-
-    const code =
-        voucher.value.trim();
-
-    /* Empty */
-    if(!code){
-
-        showMessage(
-            "Please enter your voucher code.",
-            "error"
-        );
-
-        voucher.focus();
-
-        return;
-    }
-
-    /* Minimum length */
-    if(code.length < 3){
-
-        showMessage(
-            "Please enter a valid voucher code.",
-            "error"
-        );
-
-        voucher.focus();
-
-        return;
-    }
-
-
-    /* Loading */
-
-    button.disabled = true;
-
-    button.classList.add("loading");
-
-    button.textContent =
-        "Connecting...";
-
-    showMessage(
-        "Connecting to the network...",
-        "success"
-    );
-
-
-    /*
-    ==================================================
-    IMPORTANT CAPTIVE PORTAL SECTION
-    ==================================================
-
-    এই জায়গায় তোমার WR1500 router-এর
-    actual Captive Portal authentication
-    connect করতে হবে।
-
-    Router যদি external portal authentication
-    support করে, তাহলে router-এর দেওয়া
-    login URL / API / POST parameters এখানে
-    ব্যবহার করতে হবে।
-
-    এখনো router-এর exact login parameters
-    জানা নেই, তাই এখানে fake voucher
-    verification রাখা হয়নি।
-    */
-
-
-    setTimeout(function(){
-
-        button.disabled = false;
-
-        button.classList.remove("loading");
-
-        button.textContent =
-            "Connect to Internet";
-
-        showMessage(
-            "Voucher authentication is not connected yet. Please configure the router portal authentication.",
-            "error"
-        );
-
-    },1000);
-
+// Escape key closes modals
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){
+    closeLogin();
+    closeWebsiteModal();
+  }
 });
 
-
-/* =========================================
-   AUTO FOCUS
-========================================= */
-
-window.addEventListener("load",function(){
-
-    voucher.focus();
-
-});
-
+loadData();
+render();
 </script>
-
 </body>
 </html>
