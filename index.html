@@ -1,421 +1,427 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>WebSpace</title>
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
+*{margin:0;padding:0;box-sizing:border-box}
 body{
- background:#080c14;color:#f5f6fc;
+ background:#080d18;color:#fff;
  font-family:Arial,sans-serif;min-height:100vh
 }
 header{
- height:65px;background:#101725;
- border-bottom:1px solid #202b3d;
+ height:65px;background:#101a2b;
  display:flex;align-items:center;justify-content:space-between;
- padding:0 5%;position:sticky;top:0;z-index:5
+ padding:0 22px;border-bottom:1px solid #26354b;
+ position:sticky;top:0;z-index:5
 }
-.brand{font-size:23px;font-weight:800;color:#9b8cff}
-button{cursor:pointer;border:0;font:inherit}
-.login{background:#7164ed;color:white;padding:10px 17px;border-radius:9px}
-.logout{background:#38212b;color:#ff9aa5;padding:10px 15px;border-radius:9px}
-main{max-width:1200px;margin:auto;padding:27px 5%}
-.section{
- display:flex;align-items:center;justify-content:space-between;
- margin-bottom:19px
+.brand{font-size:23px;font-weight:800;color:#64b5ff}
+.container{max-width:1200px;margin:auto;padding:25px 18px}
+.section-title{
+ display:flex;justify-content:space-between;
+ align-items:center;margin-bottom:20px
 }
-.section h2{font-size:19px}
-.count{font-size:12px;color:#8490a5}
-.add{background:#7164ed;color:white;padding:10px 15px;border-radius:8px}
+.section-title h2{font-size:20px}
+.count{color:#91a4bd;font-size:13px}
 .grid{
- display:grid;
- grid-template-columns:repeat(auto-fill,minmax(145px,1fr));
- gap:14px
+ display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));
+ gap:15px
 }
 .card{
- background:linear-gradient(145deg,#172236,#111a29);
- border:1px solid #25334a;border-radius:15px;
- padding:17px 10px;text-align:center;
- cursor:pointer;transition:.22s;position:relative;
- min-width:0
+ background:#142238;border:1px solid #263b58;
+ border-radius:15px;padding:17px 10px;
+ min-height:145px;display:flex;align-items:center;
+ justify-content:center;flex-direction:column;
+ text-align:center;cursor:pointer;position:relative;
+ transition:.2s;overflow:hidden
 }
 .card:hover{
- transform:translateY(-4px);
- border-color:#8174ff;
- box-shadow:0 9px 25px #0005
+ transform:translateY(-4px);border-color:#48aaff;
+ background:#1b304c
 }
 .logo{
- width:53px;height:53px;object-fit:contain;
- border-radius:14px;background:white;padding:6px;
- box-shadow:0 4px 12px #0003
+ width:58px;height:58px;object-fit:contain;
+ border-radius:13px;background:#fff;padding:5px;
+ margin-bottom:12px
 }
-.card h3{
- font-size:13px;margin-top:12px;
- white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+.card-name{font-size:14px;font-weight:700;line-height:1.4}
+.status{
+ font-size:10px;margin-top:8px;color:#5de0a0
 }
-.card p{font-size:10px;color:#929eb3;margin-top:6px}
-.tag{
- display:inline-block;background:#28284c;color:#bdb6ff;
- padding:5px 9px;border-radius:20px;font-size:9px;margin-top:10px
+.inactive{opacity:.45}
+.admin-actions{
+ display:flex;gap:5px;margin-top:10px;flex-wrap:wrap;
+ justify-content:center
 }
-.actions{
- display:flex;justify-content:center;gap:5px;
- margin-top:13px;flex-wrap:wrap
+button{
+ border:0;border-radius:7px;padding:8px 12px;
+ cursor:pointer;font-weight:600
 }
-.actions button{font-size:10px;padding:7px 9px;border-radius:6px}
-.edit{background:#292c50;color:#bcb5ff}
-.del{background:#45232c;color:#ff9ba6}
-.off{opacity:.4}
-.hidden{display:none!important}
-.empty{grid-column:1/-1;text-align:center;padding:60px;color:#8590a4}
-.modal-bg{
- position:fixed;inset:0;background:#000b;z-index:20;
- display:flex;align-items:center;justify-content:center;padding:15px
-}
+.edit{background:#2767a9;color:white}
+.delete{background:#c43d4b;color:white}
+.toggle{background:#46546a;color:white}
+.primary{background:#1686e8;color:white}
+.secondary{background:#34445b;color:white}
 .modal{
- background:#151f30;border:1px solid #30405a;
- width:100%;max-width:390px;padding:23px;
- border-radius:16px;max-height:90vh;overflow:auto
+ display:none;position:fixed;inset:0;background:#000b;
+ z-index:20;align-items:center;justify-content:center;
+ padding:15px
 }
-.modal h3{margin-bottom:18px}
-.group{margin-bottom:13px}
-.group label{display:block;font-size:12px;color:#b9c4d5;margin-bottom:6px}
-.field{
- width:100%;padding:12px;background:#0b1422;color:white;
- border:1px solid #30405a;border-radius:8px;outline:none
+.modal-box{
+ background:#142238;border:1px solid #344967;
+ border-radius:15px;padding:22px;width:100%;
+ max-width:420px;max-height:90vh;overflow:auto
 }
-.field:focus{border-color:#8377ff}
-.buttons{display:flex;gap:9px;margin-top:18px}
-.buttons button{flex:1;padding:11px;border-radius:8px}
-.save{background:#7164ed;color:white}
-.cancel{background:#293649;color:#e2e7f0}
-.error{color:#ff929d;font-size:12px;margin-top:8px}
-footer{text-align:center;padding:30px;color:#59677c;font-size:11px}
+.modal-box h2{margin-bottom:18px;font-size:20px}
+input,select{
+ width:100%;padding:12px;margin:7px 0 13px;
+ background:#091321;color:#fff;
+ border:1px solid #344967;border-radius:8px;
+ outline:none
+}
+label{font-size:13px;color:#b8c8dd}
+.modal-buttons{display:flex;gap:8px;margin-top:8px}
+.modal-buttons button{flex:1}
+.admin-top{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:10px;margin-bottom:20px
+}
+.admin-section{
+ background:#101d30;border:1px solid #293d58;
+ border-radius:12px;padding:15px;margin-bottom:15px
+}
+.admin-section h3{font-size:16px;margin-bottom:12px}
+.empty{text-align:center;color:#91a4bd;padding:35px}
+.small{font-size:12px;color:#91a4bd;margin-top:8px}
 @media(max-width:480px){
- header{padding:0 4%;height:60px}
- main{padding:23px 4%}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
- .card{padding:15px 8px}
- .logo{width:49px;height:49px}
+ header{padding:0 15px}
+ .container{padding:20px 12px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .card{min-height:135px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
  <div class="brand">✦ WebSpace</div>
- <div id="account">
-  <button class="login" onclick="showLogin()">Login</button>
- </div>
 </header>
 
-<main>
- <div class="section">
-  <h2>Movie Websites</h2>
-  <div style="display:flex;align-items:center;gap:10px">
-   <span class="count" id="count"></span>
-   <button id="addBtn" class="add hidden" onclick="openForm()">+ Add</button>
-  </div>
+<main class="container" id="mainPage">
+ <div class="section-title">
+  <h2>My Websites</h2>
+  <span class="count" id="siteCount"></span>
  </div>
-
- <div class="grid" id="grid"></div>
+ <div class="grid" id="websiteGrid"></div>
 </main>
 
-<footer>WebSpace · Demo Version</footer>
+<main class="container" id="adminPage" style="display:none">
+ <div class="admin-top">
+  <h2>Admin Dashboard</h2>
+  <button class="delete" onclick="logout()">Logout</button>
+ </div>
 
-<!-- LOGIN -->
-<div class="modal-bg hidden" id="loginModal">
- <div class="modal">
-  <h3>Admin Login</h3>
-  <form onsubmit="login(event)">
-   <div class="group">
-    <label>Password</label>
-    <input class="field" id="pass" type="password" placeholder="Enter password" required>
-   </div>
-   <div class="error" id="error"></div>
-   <div class="buttons">
-    <button type="button" class="cancel" onclick="hideLogin()">Cancel</button>
-    <button class="save">Login</button>
-   </div>
-  </form>
+ <div class="admin-section">
+  <h3>My App Card Settings</h3>
+  <label>Card Name</label>
+  <input id="appName" placeholder="My App">
+  <label>Logo URL</label>
+  <input id="appLogo" placeholder="https://example.com/logo.png">
+  <button class="primary" onclick="saveAppSettings()">Save My App</button>
+ </div>
+
+ <div class="admin-section">
+  <h3>Website Management</h3>
+  <button class="primary" onclick="openWebsiteForm()">+ Add Website</button>
+  <div class="small">এখান থেকে Movie Website কার্ড Add, Edit, Delete করতে পারবেন।</div>
+ </div>
+
+ <div class="section-title">
+  <h2>All Websites</h2>
+  <span class="count" id="adminCount"></span>
+ </div>
+ <div class="grid" id="adminGrid"></div>
+</main>
+
+<!-- Login Modal -->
+<div class="modal" id="loginModal">
+ <div class="modal-box">
+  <h2>Admin Login</h2>
+  <label>Password</label>
+  <input type="password" id="password" placeholder="Enter password">
+  <div class="modal-buttons">
+   <button class="primary" onclick="login()">Login</button>
+   <button class="secondary" onclick="closeModal('loginModal')">Cancel</button>
+  </div>
+  <p class="small" id="loginError"></p>
  </div>
 </div>
 
-<!-- WEBSITE FORM -->
-<div class="modal-bg hidden" id="formModal">
- <div class="modal">
-  <h3 id="formTitle">Add Website</h3>
-  <form onsubmit="save(event)">
-   <input type="hidden" id="editId">
+<!-- Website Form -->
+<div class="modal" id="websiteModal">
+ <div class="modal-box">
+  <h2 id="formTitle">Add Website</h2>
 
-   <div class="group">
-    <label>Website Name</label>
-    <input class="field" id="name" required placeholder="Website name">
-   </div>
+  <label>Website Name</label>
+  <input id="siteName" placeholder="Website name">
 
-   <div class="group">
-    <label>Website URL</label>
-    <input class="field" id="url" type="url" required placeholder="https://example.com">
-   </div>
+  <label>Website URL</label>
+  <input id="siteUrl" placeholder="https://example.com">
 
-   <div class="group">
-    <label>Custom Logo URL (Optional)</label>
-    <input class="field" id="logo" type="url" placeholder="Logo URL">
-   </div>
+  <label>Logo URL (Optional)</label>
+  <input id="siteLogo" placeholder="Logo image URL">
 
-   <div class="group">
-    <label>Category</label>
-    <input class="field" id="category" placeholder="Movies">
-   </div>
+  <label>Category</label>
+  <input id="siteCategory" value="Movie Website">
 
-   <div class="group">
-    <label>Status</label>
-    <select class="field" id="status">
-     <option value="active">Active</option>
-     <option value="inactive">Inactive</option>
-    </select>
-   </div>
-
-   <div class="buttons">
-    <button type="button" class="cancel" onclick="hideForm()">Cancel</button>
-    <button class="save">Save</button>
-   </div>
-  </form>
+  <div class="modal-buttons">
+   <button class="primary" onclick="saveWebsite()">Save</button>
+   <button class="secondary" onclick="closeModal('websiteModal')">Cancel</button>
+  </div>
  </div>
 </div>
 
 <script>
-const PASSWORD="12345";
-const KEY="webspace_movies_collection_v3";
+const PASSWORD = "12345";
 
-const defaultSites=[
- ["Bongo","https://www.bongobd.com","Movie Platform"],
- ["Bongo Official YouTube","https://www.youtube.com/@Bongo-BD","Official Channel"],
- ["Bongo Movies","https://www.youtube.com/results?search_query=Bongo+Movies+official","Movie Channel"],
- ["G Series Bangla Movies","https://www.youtube.com/@GSeriesBanglaMovies","Official Channel"],
- ["Anupam Movies","https://www.youtube.com/@AnupamMovies","Official Channel"],
- ["Laser Vision","https://www.laservisionbd.com/","Movie Platform"],
- ["Eagle Music","https://www.eaglemusicbd.com/","Movie Platform"],
- ["Tiger Media","https://www.youtube.com/@TigerMediaOfficial","Official Channel"],
- ["Jaaz Multimedia","https://www.youtube.com/jaazmultimediafilm","Film Production"],
- ["Cinemawala","https://www.youtube.com/@cinemawalabd","Official Channel"],
- ["CD Vision Plus","https://www.youtube.com/results?search_query=CD+Vision+Plus+official+Bangla+movies","Official Channel Search"],
- ["CD Choice Movies","https://www.youtube.com/results?search_query=CD+Choice+official+Bangla+movies","Official Channel Search"],
- ["SB Cinema Hall","https://www.youtube.com/results?search_query=SB+Cinema+Hall+Bangla+movies+official","Movie Channel Search"],
- ["Bangla Movie Archive","https://www.youtube.com/results?search_query=Bangladesh+official+classic+full+movies","Movie Search"],
- ["Bangla Cinema","https://www.youtube.com/results?search_query=Bangladeshi+official+full+movie","Movie Search"],
- ["Bioscope","https://www.youtube.com/results?search_query=Bioscope+Bangladesh+official+movies","Platform Search"],
- ["Toffee","https://toffeelive.com/","Streaming Platform"],
- ["DeeptoPlay","https://www.deeptoplay.com/","Streaming Platform"],
- ["RTV Movies","https://www.youtube.com/results?search_query=RTV+Bangladesh+official+movies","Movie Search"],
- ["Bangla Movie Official","https://www.youtube.com/results?search_query=Bangladesh+film+production+house+official+full+movie","Movie Search"]
+const defaultSites = [
+ ["Bongo","https://www.bongobd.com"],
+ ["Bongo Official YouTube","https://www.youtube.com/@Bongo-BD"],
+ ["G Series Bangla Movies","https://www.youtube.com/@GSeriesBanglaMovies"],
+ ["Anupam Movies","https://www.youtube.com/@AnupamMovies"],
+ ["Laser Vision","https://www.laservisionbd.com/"],
+ ["Eagle Music","https://www.eaglemusicbd.com/"],
+ ["Tiger Media","https://www.youtube.com/@TigerMediaOfficial"],
+ ["Jaaz Multimedia","https://www.youtube.com/jaazmultimediafilm"],
+ ["Cinemawala","https://www.youtube.com/@cinemawalabd"],
+ ["CD Vision Plus","https://www.youtube.com/results?search_query=CD+Vision+Plus+official"],
+ ["CD Choice Movies","https://www.youtube.com/results?search_query=CD+Choice+Movies+official"],
+ ["SB Cinema Hall","https://www.youtube.com/results?search_query=SB+Cinema+Hall+official"],
+ ["Bangla Movie Archive","https://www.youtube.com/results?search_query=Bangla+Movie+Archive"],
+ ["Bangla Cinema","https://www.youtube.com/results?search_query=Bangla+Cinema+official"],
+ ["Bioscope","https://www.youtube.com/results?search_query=Bioscope+Bangladesh+official"],
+ ["Toffee","https://toffeelive.com/"],
+ ["DeeptoPlay","https://www.deeptoplay.com/"],
+ ["RTV Movies","https://www.youtube.com/results?search_query=RTV+Movies+official"],
+ ["Bangla Movie Official","https://www.youtube.com/results?search_query=Bangla+Movie+Official"],
+ ["Bangla Movies","https://www.youtube.com/results?search_query=Bangla+movies+official"]
 ];
 
-let sites=[];
-let admin=false;
+const defaultData = defaultSites.map((s,i)=>({
+ id:i+1,name:s[0],url:s[1],logo:"",category:"Movie Website",active:true
+}));
 
-function load(){
+let sites = JSON.parse(localStorage.getItem("webspace_sites_v4") || "null") || defaultData;
+let appSettings = JSON.parse(localStorage.getItem("webspace_app_v4") || "null") || {
+ name:"My App",logo:""
+};
+
+let isAdmin = false;
+let editingId = null;
+let appClicks = 0;
+
+function saveData(){
+ localStorage.setItem("webspace_sites_v4",JSON.stringify(sites));
+ localStorage.setItem("webspace_app_v4",JSON.stringify(appSettings));
+}
+
+function getLogo(site){
+ if(site.logo && site.logo.trim()) return site.logo;
  try{
-  let saved=localStorage.getItem(KEY);
-  if(saved!==null){
-   sites=JSON.parse(saved);
-   if(!Array.isArray(sites))sites=[];
-  }else{
-   sites=defaultSites.map((s,i)=>({
-    id:"movie_"+i,
-    name:s[0],url:s[1],category:s[2],
-    logo:"",status:"active"
-   }));
-   store();
-  }
- }catch(e){sites=[]}
-}
-
-function store(){
- localStorage.setItem(KEY,JSON.stringify(sites));
-}
-
-function esc(s){
- return String(s??"").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- })[c]);
-}
-
-function validUrl(s){
- try{
-  let u=new URL(s);
-  return ["http:","https:"].includes(u.protocol)?u.href:"";
- }catch(e){return ""}
-}
-
-function autoLogo(url){
- try{
-  let domain=new URL(url).hostname;
   return "https://www.google.com/s2/favicons?domain="+
-   encodeURIComponent(domain)+"&sz=128";
- }catch(e){return ""}
+  encodeURIComponent(new URL(site.url).hostname)+"&sz=128";
+ }catch(e){
+  return "https://www.google.com/s2/favicons?domain=example.com&sz=128";
+ }
+}
+
+function appLogo(){
+ if(appSettings.logo && appSettings.logo.trim()) return appSettings.logo;
+ return "https://cdn-icons-png.flaticon.com/512/1006/1006771.png";
 }
 
 function render(){
- let list=sites.filter(s=>admin||s.status==="active");
- document.getElementById("count").textContent=list.length+" Websites";
- document.getElementById("addBtn").classList.toggle("hidden",!admin);
+ const grid=document.getElementById("websiteGrid");
+ grid.innerHTML="";
 
- let grid=document.getElementById("grid");
+ const app=document.createElement("div");
+ app.className="card";
+ app.innerHTML=`
+  <img class="logo" src="${escapeAttr(appLogo())}" onerror="this.src='https://www.google.com/s2/favicons?domain=example.com&sz=128'">
+  <div class="card-name">${escapeHtml(appSettings.name)}</div>
+ `;
+ app.onclick=handleAppClick;
+ grid.appendChild(app);
 
- if(!list.length){
-  grid.innerHTML='<div class="empty">No websites available</div>';
-  return;
+ sites.forEach(site=>{
+  if(!site.active) return;
+  const card=document.createElement("div");
+  card.className="card";
+  card.innerHTML=`
+   <img class="logo" src="${escapeAttr(getLogo(site))}" onerror="this.src='https://www.google.com/s2/favicons?domain=example.com&sz=128'">
+   <div class="card-name">${escapeHtml(site.name)}</div>
+   <div class="status">${escapeHtml(site.category || "Website")}</div>
+  `;
+  card.onclick=()=>window.open(site.url,"_blank","noopener");
+  grid.appendChild(card);
+ });
+
+ document.getElementById("siteCount").textContent=
+ (sites.filter(s=>s.active).length)+" Websites";
+}
+
+function renderAdmin(){
+ document.getElementById("appName").value=appSettings.name;
+ document.getElementById("appLogo").value=appSettings.logo;
+
+ const grid=document.getElementById("adminGrid");
+ grid.innerHTML="";
+
+ sites.forEach(site=>{
+  const card=document.createElement("div");
+  card.className="card"+(site.active?"":" inactive");
+  card.innerHTML=`
+   <img class="logo" src="${escapeAttr(getLogo(site))}">
+   <div class="card-name">${escapeHtml(site.name)}</div>
+   <div class="status">${site.active?"Active":"Inactive"}</div>
+   <div class="admin-actions">
+    <button class="edit" data-action="edit">Edit</button>
+    <button class="toggle" data-action="toggle">${site.active?"Off":"On"}</button>
+    <button class="delete" data-action="delete">Del</button>
+   </div>
+  `;
+  card.querySelector('[data-action="edit"]').onclick=e=>{
+   e.stopPropagation();editWebsite(site.id);
+  };
+  card.querySelector('[data-action="toggle"]').onclick=e=>{
+   e.stopPropagation();toggleWebsite(site.id);
+  };
+  card.querySelector('[data-action="delete"]').onclick=e=>{
+   e.stopPropagation();deleteWebsite(site.id);
+  };
+  grid.appendChild(card);
+ });
+
+ document.getElementById("adminCount").textContent=sites.length+" Websites";
+}
+
+function handleAppClick(){
+ appClicks++;
+ if(appClicks>=5){
+  appClicks=0;
+  document.getElementById("password").value="";
+  document.getElementById("loginError").textContent="";
+  document.getElementById("loginModal").style.display="flex";
  }
-
- grid.innerHTML=list.map(s=>`
- <div class="card ${s.status==="inactive"?"off":""}" onclick="openSite('${s.id}')">
-  <img class="logo"
-   src="${esc(s.logo||autoLogo(s.url))}"
-   alt="${esc(s.name)}"
-   onerror="this.onerror=null;this.src='https://www.google.com/s2/favicons?domain=example.com&sz=128'">
-
-  <h3>${esc(s.name)}</h3>
-  <p>${esc(s.category||"Website")}</p>
-  <span class="tag">${s.status==="active"?"Active":"Inactive"}</span>
-
-  ${admin?`
-  <div class="actions" onclick="event.stopPropagation()">
-   <button class="edit" onclick="editSite('${s.id}')">Edit</button>
-   <button class="edit" onclick="toggle('${s.id}')">
-    ${s.status==="active"?"Off":"On"}
-   </button>
-   <button class="del" onclick="removeSite('${s.id}')">Delete</button>
-  </div>`:""}
- </div>
- `).join("");
 }
 
-function openSite(id){
- let s=sites.find(x=>x.id===id);
- if(!s||s.status!=="active")return;
- let url=validUrl(s.url);
- if(url)window.open(url,"_blank","noopener,noreferrer");
-}
-
-function showLogin(){
- document.getElementById("loginModal").classList.remove("hidden");
- document.getElementById("error").textContent="";
- document.getElementById("pass").value="";
-}
-function hideLogin(){
- document.getElementById("loginModal").classList.add("hidden");
-}
-
-function login(e){
- e.preventDefault();
- if(document.getElementById("pass").value===PASSWORD){
-  admin=true;
-  hideLogin();
-  document.getElementById("account").innerHTML=
-   '<button class="logout" onclick="logout()">Logout</button>';
-  render();
+function login(){
+ if(document.getElementById("password").value===PASSWORD){
+  isAdmin=true;
+  closeModal("loginModal");
+  document.getElementById("mainPage").style.display="none";
+  document.getElementById("adminPage").style.display="block";
+  renderAdmin();
  }else{
-  document.getElementById("error").textContent="Incorrect password!";
+  document.getElementById("loginError").textContent="Incorrect password!";
  }
 }
 
 function logout(){
- admin=false;
- document.getElementById("account").innerHTML=
-  '<button class="login" onclick="showLogin()">Login</button>';
+ isAdmin=false;
+ document.getElementById("adminPage").style.display="none";
+ document.getElementById("mainPage").style.display="block";
  render();
 }
 
-function openForm(){
- if(!admin)return;
+function saveAppSettings(){
+ const name=document.getElementById("appName").value.trim();
+ if(!name){alert("Card name দিন");return}
+ appSettings.name=name;
+ appSettings.logo=document.getElementById("appLogo").value.trim();
+ saveData();
+ renderAdmin();
+ alert("My App settings saved!");
+}
+
+function openWebsiteForm(){
+ editingId=null;
  document.getElementById("formTitle").textContent="Add Website";
- document.getElementById("editId").value="";
- document.querySelector("#formModal form").reset();
- document.getElementById("formModal").classList.remove("hidden");
+ document.getElementById("siteName").value="";
+ document.getElementById("siteUrl").value="";
+ document.getElementById("siteLogo").value="";
+ document.getElementById("siteCategory").value="Movie Website";
+ document.getElementById("websiteModal").style.display="flex";
 }
 
-function hideForm(){
- document.getElementById("formModal").classList.add("hidden");
-}
-
-function save(e){
- e.preventDefault();
- if(!admin)return;
-
- let id=document.getElementById("editId").value;
- let url=validUrl(document.getElementById("url").value.trim());
- let logoInput=document.getElementById("logo").value.trim();
- let logo=logoInput?validUrl(logoInput):"";
-
- if(!url){alert("Enter a valid website URL");return}
- if(logoInput&&!logo){alert("Invalid Logo URL");return}
-
- let data={
-  id:id||Date.now().toString(),
-  name:document.getElementById("name").value.trim(),
-  url:url,
-  logo:logo,
-  category:document.getElementById("category").value.trim()||"Website",
-  status:document.getElementById("status").value
- };
-
- if(id)sites=sites.map(s=>s.id===id?data:s);
- else sites.push(data);
-
- store();
- hideForm();
- render();
-}
-
-function editSite(id){
- if(!admin)return;
- let s=sites.find(x=>x.id===id);
+function editWebsite(id){
+ const s=sites.find(x=>x.id===id);
  if(!s)return;
-
+ editingId=id;
  document.getElementById("formTitle").textContent="Edit Website";
- document.getElementById("editId").value=s.id;
- document.getElementById("name").value=s.name;
- document.getElementById("url").value=s.url;
- document.getElementById("logo").value=s.logo||"";
- document.getElementById("category").value=s.category||"";
- document.getElementById("status").value=s.status;
- document.getElementById("formModal").classList.remove("hidden");
+ document.getElementById("siteName").value=s.name;
+ document.getElementById("siteUrl").value=s.url;
+ document.getElementById("siteLogo").value=s.logo;
+ document.getElementById("siteCategory").value=s.category;
+ document.getElementById("websiteModal").style.display="flex";
 }
 
-function toggle(id){
- if(!admin)return;
- sites=sites.map(s=>s.id===id?
- {...s,status:s.status==="active"?"inactive":"active"}:s);
- store();
- render();
-}
+function saveWebsite(){
+ const name=document.getElementById("siteName").value.trim();
+ let url=document.getElementById("siteUrl").value.trim();
+ const logo=document.getElementById("siteLogo").value.trim();
+ const category=document.getElementById("siteCategory").value.trim()||"Website";
 
-function removeSite(id){
- if(!admin)return;
- if(confirm("Delete this website?")){
-  sites=sites.filter(s=>s.id!==id);
-  store();
-  render();
+ if(!name||!url){alert("Name এবং URL দিতে হবে");return}
+ if(!/^https?:\/\//i.test(url))url="https://"+url;
+
+ try{new URL(url)}catch(e){alert("সঠিক URL দিন");return}
+
+ if(editingId!==null){
+  const s=sites.find(x=>x.id===editingId);
+  if(s)Object.assign(s,{name,url,logo,category});
+ }else{
+  sites.push({
+   id:Date.now(),name,url,logo,category,active:true
+  });
  }
+
+ saveData();
+ closeModal("websiteModal");
+ renderAdmin();
 }
 
-document.querySelectorAll(".modal-bg").forEach(m=>{
- m.addEventListener("click",e=>{
-  if(e.target===m)m.classList.add("hidden");
- });
+function toggleWebsite(id){
+ const s=sites.find(x=>x.id===id);
+ if(s)s.active=!s.active;
+ saveData();renderAdmin();
+}
+
+function deleteWebsite(id){
+ if(!confirm("এই Website Delete করবেন?"))return;
+ sites=sites.filter(x=>x.id!==id);
+ saveData();renderAdmin();
+}
+
+function closeModal(id){
+ document.getElementById(id).style.display="none";
+}
+
+function escapeHtml(value){
+ return String(value).replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+function escapeAttr(value){return escapeHtml(value)}
+
+document.getElementById("password").addEventListener("keydown",e=>{
+ if(e.key==="Enter")login();
 });
 
-document.addEventListener("keydown",e=>{
- if(e.key==="Escape"){
-  hideLogin();
-  hideForm();
- }
-});
-
-load();
 render();
 </script>
 </body>
