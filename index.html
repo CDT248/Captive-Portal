@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -92,40 +91,6 @@ button:hover{filter:brightness(1.13)}
 .danger{background:#482331;color:#ffb7c3;border:1px solid #713247}
 .success{background:#123b31;color:#79e8bf;border:1px solid #23624d}
 .small{padding:7px 10px;font-size:10px}
-
-/* IN-APP BROWSER */
-#browserPage{
- position:fixed;inset:0;z-index:50;
- background:#080d19;display:flex;flex-direction:column;
-}
-.browser-toolbar{
- min-height:58px;padding:8px 12px;
- display:flex;align-items:center;gap:8px;
- background:#0c1525;border-bottom:1px solid #30415c;
-}
-.browser-toolbar button{
- width:37px;height:36px;padding:0;
- display:flex;align-items:center;justify-content:center;
- color:#eaf0ff;background:#1b2b43;border:1px solid #354b68;
- font-size:16px;border-radius:9px;flex-shrink:0;
-}
-.browser-toolbar button.home-btn{background:#5544a1;border-color:#7867d0}
-.browser-toolbar button.outside-btn{width:auto;padding:0 11px;font-size:10px}
-.browser-title{
- flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;
- white-space:nowrap;font-size:11px;color:#c7d3e8;padding:0 5px;
-}
-.browser-frame-wrap{flex:1;min-height:0;position:relative;background:#fff}
-#siteFrame{width:100%;height:100%;border:0;background:#fff}
-.browser-loading{
- position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
- background:#101a2b;color:#aab9d0;font-size:12px;pointer-events:none;
-}
-.browser-loading.off{display:none}
-.browser-bottom{
- min-height:27px;padding:6px 12px;text-align:center;
- color:#7889a3;background:#0c1525;border-top:1px solid #263751;font-size:9px;
-}
 
 /* ADMIN */
 .admin-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:20px}
@@ -236,10 +201,6 @@ footer{text-align:center;padding:28px 12px;color:#71819a;font-size:9px}
  .field label{font-size:9px}
  input,select,textarea{padding:9px 8px;font-size:10px}
  .section-note{font-size:9px}
- .browser-toolbar{gap:6px;padding:7px}
- .browser-toolbar button{width:34px;height:34px}
- .browser-toolbar button.outside-btn{padding:0 8px;font-size:9px}
- .browser-title{font-size:10px}
 }
 @media(max-width:360px){
  .grid,.admin-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -275,25 +236,6 @@ footer{text-align:center;padding:28px 12px;color:#71819a;font-size:9px}
  </div>
  <div class="grid" id="customerGrid"></div>
 </main>
-
-<!-- IN-APP BROWSER VIEW -->
-<section id="browserPage" class="hidden">
- <div class="browser-toolbar">
-  <button onclick="browserBack()" title="Back">←</button>
-  <button class="home-btn" onclick="browserHome()" title="Home">⌂</button>
-  <div class="browser-title" id="browserTitle">WebSpace Browser</div>
-  <button class="outside-btn" onclick="openOutside()">↗ Outside</button>
- </div>
- <div class="browser-frame-wrap">
-  <iframe id="siteFrame" title="Website Viewer"
-   allow="fullscreen; autoplay; encrypted-media; picture-in-picture"
-   referrerpolicy="strict-origin-when-cross-origin"></iframe>
-  <div id="browserLoading" class="browser-loading">Loading website...</div>
- </div>
- <div class="browser-bottom">
-  Some websites may block embedded viewing. Use Outside if a website does not load.
- </div>
-</section>
 
 <main id="adminPage" class="container hidden">
  <div class="admin-top">
@@ -466,55 +408,17 @@ appSettings={name:appSettings.name||"My App",logo:appSettings.logo||""};
 
 let admin=false,appClicks=0,clickTimer=null;
 
-/* IN-APP BROWSER FUNCTIONS */
-let currentWebsiteURL="";
-const frame=document.getElementById("siteFrame");
-
-function openInApp(url,name){
- const safe=safeUrl(url);
- if(safe==="#"){alert("Invalid website URL");return}
- currentWebsiteURL=safe;
-
- document.getElementById("homePage").classList.add("hidden");
- document.getElementById("adminPage").classList.add("hidden");
- document.getElementById("browserPage").classList.remove("hidden");
- document.getElementById("headerStatus").textContent="Browser View";
- document.getElementById("browserTitle").textContent=name||"Website";
-
- showBrowserLoading();
- frame.src=safe;
-}
-
-function showBrowserLoading(){
- document.getElementById("browserLoading").classList.remove("off");
-}
-function hideBrowserLoading(){
- document.getElementById("browserLoading").classList.add("off");
-}
-frame.addEventListener("load",hideBrowserLoading);
-
-function browserBack(){
- try{frame.contentWindow.history.back()}
- catch(e){alert("Back navigation is not available for this website.")}
-}
-function browserHome(){
- frame.src="about:blank";
- document.getElementById("browserPage").classList.add("hidden");
- document.getElementById("homePage").classList.remove("hidden");
- document.getElementById("adminPage").classList.add("hidden");
- document.getElementById("headerStatus").textContent="Website Collection";
- currentWebsiteURL="";
-}
-function openOutside(){
- if(currentWebsiteURL)window.open(currentWebsiteURL,"_blank","noopener");
-}
-
 /* GENERAL */
 function saveLoginData(){localStorage.setItem(LOGIN_KEY,JSON.stringify(loginSettings))}
 function saveAppData(){localStorage.setItem(APP_KEY,JSON.stringify(appSettings))}
 function safeUrl(url){
  try{const u=new URL(url);return ["http:","https:"].includes(u.protocol)?u.href:"#"}
  catch(e){return "#"}
+}
+function openWebsite(url){
+ const safe=safeUrl(url);
+ if(safe==="#"){alert("Invalid website URL");return}
+ window.open(safe,"_blank","noopener,noreferrer");
 }
 function favicon(url){
  try{return "https://www.google.com/s2/favicons?domain="+new URL(url).hostname+"&sz=128"}
@@ -550,7 +454,7 @@ function renderHome(){
   const tag=document.createElement("div");
   tag.className="active-tag";tag.textContent="● Active";card.appendChild(tag);
 
-  card.onclick=()=>openInApp(site.url,site.name);
+  card.onclick=()=>openWebsite(site.url);
   grid.appendChild(card);
  });
 
@@ -621,7 +525,6 @@ document.getElementById("modalIp2").addEventListener("keydown",e=>{if(e.key==="E
 /* ADMIN */
 function showAdmin(){
  document.getElementById("homePage").classList.add("hidden");
- document.getElementById("browserPage").classList.add("hidden");
  document.getElementById("adminPage").classList.remove("hidden");
  document.getElementById("headerStatus").textContent="Admin Mode";
  loadSettingsIntoForm();renderAdmin();
