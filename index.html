@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,7 +15,6 @@
  --text:#f1f5ff;
  --muted:#899ab4;
  --purple:#9278ff;
- --purple2:#674ce5;
  --green:#35d6a1;
  --red:#ff7188;
  --shadow:0 12px 30px #0005;
@@ -24,9 +22,7 @@
 *{box-sizing:border-box}
 body{
  margin:0;
- background:
- radial-gradient(ellipse at 50% -20%,#25204d 0%,transparent 42%),
- var(--bg);
+ background:radial-gradient(ellipse at 50% -20%,#25204d 0%,transparent 42%),var(--bg);
  color:var(--text);
  font-family:Inter,Arial,sans-serif;
  font-size:13px;
@@ -42,18 +38,14 @@ header{
  display:flex;
  align-items:center;
  justify-content:space-between;
- background:#0b1220eF;
+ background:#0b1220ef;
  border-bottom:1px solid #293650;
  position:sticky;
  top:0;
  z-index:10;
  backdrop-filter:blur(16px);
 }
-.brand{
- font-size:21px;
- font-weight:850;
- letter-spacing:-.8px;
-}
+.brand{font-size:21px;font-weight:850;letter-spacing:-.8px}
 .brand span{color:#a28dff}
 .header-status{
  font-size:10px;
@@ -65,30 +57,17 @@ header{
 }
 
 /* MAIN */
-.container{
- max-width:1150px;
- margin:auto;
- padding:25px 20px;
-}
+.container{max-width:1150px;margin:auto;padding:25px 20px}
 .heading{
  display:flex;
  align-items:center;
  justify-content:space-between;
  margin-bottom:19px;
 }
-h2{
- font-size:20px;
- margin:0;
- font-weight:800;
- letter-spacing:-.5px;
-}
-.count{
- font-size:10px;
- color:var(--muted);
- margin-top:6px;
-}
+h2{font-size:20px;margin:0;font-weight:800;letter-spacing:-.5px}
+.count{font-size:10px;color:var(--muted);margin-top:6px}
 
-/* CUSTOMER CARDS */
+/* CUSTOMER CARDS - STYLE 37 */
 .grid{
  display:grid;
  grid-template-columns:repeat(5,minmax(0,1fr));
@@ -106,36 +85,45 @@ h2{
  cursor:pointer;
  position:relative;
  overflow:hidden;
- background:linear-gradient(145deg,#1a2b46,#111c30);
- border:1px solid #2b405e;
+ background:linear-gradient(135deg,#075d70 0%,#123c62 48%,#17264a 100%);
+ border:1px solid #258ca0;
  border-radius:16px;
- box-shadow:0 5px 16px #0002;
+ box-shadow:0 7px 18px #001b2b66,inset 0 1px 0 #ffffff20;
  transition:transform .2s,border-color .2s,box-shadow .2s;
 }
 .site-card:before{
  content:"";
  position:absolute;
- width:100px;
- height:100px;
- top:-65px;
- right:-45px;
+ width:125px;
+ height:125px;
+ top:-76px;
+ right:-50px;
  border-radius:50%;
- background:#8c70ff12;
+ background:linear-gradient(135deg,#63e8e022,#ffffff08);
+ pointer-events:none;
+}
+.site-card:after{
+ content:"";
+ position:absolute;
+ inset:0;
+ border-radius:inherit;
+ background:linear-gradient(120deg,#ffffff08,transparent 45%);
  pointer-events:none;
 }
 .site-card:hover{
  transform:translateY(-4px);
- border-color:#8e79ff;
- box-shadow:0 12px 25px #0005;
+ border-color:#58e6df;
+ box-shadow:0 12px 26px #00a6b733,inset 0 1px 0 #ffffff30;
 }
 .site-logo{
  width:46px;
  height:46px;
  object-fit:cover;
  border-radius:13px;
- background:#293a55;
+ background:#e8f4fa;
  margin-bottom:9px;
- border:1px solid #ffffff12;
+ border:1px solid #ffffff35;
+ box-shadow:0 4px 12px #001b2b55;
 }
 .site-name{
  font-size:12px;
@@ -143,24 +131,27 @@ h2{
  line-height:1.35;
  overflow-wrap:anywhere;
  max-width:100%;
+ text-shadow:0 1px 2px #00152255;
 }
 .site-category{
  font-size:9px;
- color:#a2b0c6;
+ color:#c4d9e8;
  margin-top:5px;
 }
 .active-tag{
  font-size:8px;
- color:#45dfaa;
+ color:#72f0c6;
  margin-top:5px;
 }
+
+/* MY APP CARD */
 .myapp-card{
- border:1px dashed #927cff;
- background:linear-gradient(145deg,#30275b,#171d36);
+ border:1px solid #6c8eff;
+ background:linear-gradient(135deg,#244b87 0%,#214c70 48%,#302b68 100%);
 }
 .myapp-card:hover{
- border-color:#c0adff;
- box-shadow:0 12px 28px #8065ff25;
+ border-color:#a9c3ff;
+ box-shadow:0 12px 28px #426cff40;
 }
 .myapp-icon{
  width:46px;
@@ -170,8 +161,8 @@ h2{
  align-items:center;
  justify-content:center;
  font-size:24px;
- color:#d3c7ff;
- background:linear-gradient(145deg,#51418f,#29204f);
+ color:#e1f8ff;
+ background:linear-gradient(145deg,#268ca6,#344e9a);
  margin-bottom:9px;
  box-shadow:0 5px 15px #0003;
 }
@@ -199,21 +190,9 @@ button:hover{filter:brightness(1.13);transform:translateY(-1px)}
  color:white;
  box-shadow:0 4px 12px #7659ed35;
 }
-.secondary{
- background:#202f47;
- color:#e0e9f8;
- border:1px solid #3b506e;
-}
-.danger{
- background:#482331;
- color:#ffb7c3;
- border:1px solid #713247;
-}
-.success{
- background:#123b31;
- color:#79e8bf;
- border:1px solid #23624d;
-}
+.secondary{background:#202f47;color:#e0e9f8;border:1px solid #3b506e}
+.danger{background:#482331;color:#ffb7c3;border:1px solid #713247}
+.success{background:#123b31;color:#79e8bf;border:1px solid #23624d}
 .small{padding:7px 10px;font-size:10px}
 .hidden{display:none!important}
 
@@ -253,11 +232,7 @@ button:hover{filter:brightness(1.13);transform:translateY(-1px)}
  top:-28px;
  background:#9b85ff12;
 }
-.stat b{
- font-size:24px;
- display:block;
- line-height:1.2;
-}
+.stat b{font-size:24px;display:block;line-height:1.2}
 .stat span{
  font-size:10px;
  color:#a3b1c7;
@@ -304,15 +279,8 @@ input:focus,select:focus,textarea:focus{
  min-width:0;
  transition:border-color .2s,transform .2s;
 }
-.admin-card:hover{
- border-color:#7969c7;
- transform:translateY(-2px);
-}
-.admin-card-top{
- display:flex;
- align-items:center;
- gap:10px;
-}
+.admin-card:hover{border-color:#7969c7;transform:translateY(-2px)}
+.admin-card-top{display:flex;align-items:center;gap:10px}
 .admin-card .site-logo{
  width:39px;
  height:39px;
@@ -321,10 +289,7 @@ input:focus,select:focus,textarea:focus{
  flex-shrink:0;
 }
 .admin-card .site-name{font-size:11px}
-.admin-card .site-category{
- font-size:9px;
- margin-top:4px;
-}
+.admin-card .site-category{font-size:9px;margin-top:4px}
 .admin-note{
  font-size:9px;
  color:#c2b2ff;
@@ -341,10 +306,7 @@ input:focus,select:focus,textarea:focus{
  flex-wrap:wrap;
  margin-top:12px;
 }
-.admin-actions button{
- font-size:9px;
- padding:7px 9px;
-}
+.admin-actions button{font-size:9px;padding:7px 9px}
 
 /* SETTINGS */
 .settings-heading{
@@ -365,11 +327,7 @@ input:focus,select:focus,textarea:focus{
  font-size:14px;
  flex-shrink:0;
 }
-.settings-heading h3{
- font-size:13px;
- margin:0;
- font-weight:800;
-}
+.settings-heading h3{font-size:13px;margin:0;font-weight:800}
 .section{
  background:linear-gradient(145deg,#152238,#101a2a);
  border:1px solid #2a3d59;
@@ -383,10 +341,7 @@ input:focus,select:focus,textarea:focus{
  grid-template-columns:repeat(2,minmax(0,1fr));
  gap:0 15px;
 }
-.field{
- margin-bottom:12px;
- min-width:0;
-}
+.field{margin-bottom:12px;min-width:0}
 .field label{
  display:block;
  font-size:10px;
@@ -402,21 +357,10 @@ input:focus,select:focus,textarea:focus{
  line-height:1.7;
  margin:3px 0 12px;
 }
-.settings-footer{
- display:flex;
- justify-content:flex-end;
-}
-.switch-row{
- display:flex;
- align-items:center;
- gap:8px;
- margin:7px 0;
-}
+.settings-footer{display:flex;justify-content:flex-end}
+.switch-row{display:flex;align-items:center;gap:8px;margin:7px 0}
 .switch-row input{width:auto}
-.switch-row label{
- font-size:10px;
- color:#c3cede;
-}
+.switch-row label{font-size:10px;color:#c3cede}
 
 /* FOOTER */
 footer{
@@ -449,21 +393,11 @@ footer{
  border-radius:17px;
  box-shadow:var(--shadow);
 }
-.modal h3{
- font-size:16px;
- margin:0 0 18px;
- font-weight:800;
-}
-.modal-actions{
- display:flex;
- gap:9px;
- margin-top:15px;
-}
+.modal h3{font-size:16px;margin:0 0 18px;font-weight:800}
+.modal-actions{display:flex;gap:9px;margin-top:15px}
 .modal-actions button{flex:1}
 .modal .field label{font-size:10px}
-.modal .field input,
-.modal .field select,
-.modal .field textarea{font-size:11px}
+.modal .field input,.modal .field select,.modal .field textarea{font-size:11px}
 
 /* TABLET */
 @media(max-width:900px){
@@ -471,26 +405,16 @@ footer{
  .admin-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
-/* MOBILE: EXACTLY TWO CARDS PER ROW */
+/* MOBILE */
 @media(max-width:600px){
- header{
-  height:55px;
-  padding:0 13px;
- }
+ header{height:55px;padding:0 13px}
  .brand{font-size:19px}
  .header-status{font-size:9px;padding:6px 9px}
  .container{padding:17px 12px}
  .heading{margin-bottom:15px}
  h2{font-size:18px}
- .grid{
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:10px;
- }
- .site-card{
-  min-height:116px;
-  padding:12px 8px;
-  border-radius:13px;
- }
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .site-card{min-height:116px;padding:12px 8px;border-radius:13px}
  .site-logo,.myapp-icon{
   width:40px;
   height:40px;
@@ -500,77 +424,39 @@ footer{
  .site-name{font-size:11px}
  .site-category{font-size:9px}
  .active-tag{font-size:8px}
-
  .admin-top h2{font-size:17px}
  .stats{gap:7px;margin-bottom:14px}
  .stat{padding:11px 9px;border-radius:10px}
  .stat b{font-size:19px}
  .stat span{font-size:8px;line-height:1.4}
-
  .admin-tools{gap:6px}
- .admin-tools input{
-  flex:1 1 100%;
-  min-width:0;
- }
- .admin-tools select{
-  flex:1;
-  max-width:none;
-  min-width:0;
- }
+ .admin-tools input{flex:1 1 100%;min-width:0}
+ .admin-tools select{flex:1;max-width:none;min-width:0}
  .admin-tools button{flex-shrink:0}
-
- .admin-grid{
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:8px;
- }
- .admin-card{
-  padding:9px;
-  border-radius:11px;
- }
+ .admin-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .admin-card{padding:9px;border-radius:11px}
  .admin-card-top{gap:7px}
- .admin-card .site-logo{
-  width:32px;
-  height:32px;
- }
+ .admin-card .site-logo{width:32px;height:32px}
  .admin-card .site-name{font-size:10px}
  .admin-card .site-category{font-size:8px}
  .admin-note{font-size:8px;padding:6px}
  .admin-actions{gap:4px;margin-top:9px}
- .admin-actions button{
-  font-size:8px;
-  padding:6px 7px;
- }
-
- .section{
-  padding:13px;
-  margin-top:12px;
-  border-radius:12px;
- }
+ .admin-actions button{font-size:8px;padding:6px 7px}
+ .section{padding:13px;margin-top:12px;border-radius:12px}
  .settings-heading{margin-bottom:11px}
  .settings-heading h3{font-size:12px}
- .settings-icon{
-  width:28px;
-  height:28px;
-  font-size:12px;
- }
- .settings-grid{
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:0 9px;
- }
+ .settings-icon{width:28px;height:28px;font-size:12px}
+ .settings-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 9px}
  .field{margin-bottom:10px}
  .field label{font-size:9px}
- input,select,textarea{
-  padding:9px 8px;
-  font-size:10px;
- }
+ input,select,textarea{padding:9px 8px;font-size:10px}
  .section-note{font-size:9px}
  .settings-footer button{font-size:9px}
 }
 
-/* VERY SMALL PHONES: STILL TWO CARDS */
+/* VERY SMALL PHONES */
 @media(max-width:360px){
- .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .admin-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .grid,.admin-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .site-card{min-height:108px;padding:10px 6px}
  .site-logo,.myapp-icon{width:36px;height:36px}
  .site-name{font-size:10px}
@@ -628,7 +514,9 @@ footer{
   </select>
   <select id="categoryFilter" onchange="renderAdmin()">
    <option value="all">All Types</option>
-   <option>Adult</option><option>Movie</option><option>Series</option>
+   <option>Adult</option>
+   <option>Movie</option>
+   <option>Series</option>
   </select>
   <button class="primary small" onclick="openSiteForm()">＋ Add</button>
  </div>
@@ -847,9 +735,13 @@ if(!Array.isArray(sites)){
  }));
 }else{
  sites=sites.map(s=>({
-  id:s.id||uid(),name:s.name||"Website",url:s.url||"",
-  category:s.category||"Movie",logo:s.logo||"",
-  active:s.active!==false,note:s.note||""
+  id:s.id||uid(),
+  name:s.name||"Website",
+  url:s.url||"",
+  category:s.category||"Movie",
+  logo:s.logo||"",
+  active:s.active!==false,
+  note:s.note||""
  }));
 }
 function saveSites(){
@@ -858,10 +750,16 @@ function saveSites(){
 saveSites();
 
 const defaultLogin={
- count:1,ip1:"192.168.0.1",ip2:"192.168.0.2",
- clicks:5,title:"Admin Login",label1:"Your IP",
- label2:"Your Obtain IP",placeholder1:"192.168.0.1",
- placeholder2:"192.168.0.2",buttonText:"Login"
+ count:1,
+ ip1:"192.168.0.1",
+ ip2:"192.168.0.2",
+ clicks:5,
+ title:"Admin Login",
+ label1:"Your IP",
+ label2:"Your Obtain IP",
+ placeholder1:"192.168.0.1",
+ placeholder2:"192.168.0.2",
+ buttonText:"Login"
 };
 
 let loginSettings={
@@ -872,12 +770,16 @@ if(!loginSettings.ip1)loginSettings.ip1="192.168.0.1";
 if(![1,2].includes(Number(loginSettings.count)))loginSettings.count=1;
 if(!Number.isInteger(Number(loginSettings.clicks))||
  Number(loginSettings.clicks)<1)loginSettings.clicks=5;
+
 loginSettings.count=Number(loginSettings.count);
 loginSettings.clicks=Number(loginSettings.clicks);
 localStorage.setItem(LOGIN_KEY,JSON.stringify(loginSettings));
 
 let appSettings=readJSON(APP_KEY,{name:"My App",logo:""});
-appSettings={name:appSettings.name||"My App",logo:appSettings.logo||""};
+appSettings={
+ name:appSettings.name||"My App",
+ logo:appSettings.logo||""
+};
 
 let admin=false,appClicks=0,clickTimer=null;
 
@@ -903,8 +805,13 @@ function logoFor(item){return item.logo||favicon(item.url)}
 
 function imageElement(src,name,cls){
  const img=document.createElement("img");
- img.className=cls;img.src=src||"";img.alt=name||"";
- img.onerror=function(){this.onerror=null;this.style.display="none"};
+ img.className=cls;
+ img.src=src||"";
+ img.alt=name||"";
+ img.onerror=function(){
+  this.onerror=null;
+  this.style.display="none";
+ };
  return img;
 }
 
@@ -912,36 +819,43 @@ function imageElement(src,name,cls){
 function renderHome(){
  const grid=document.getElementById("customerGrid");
  grid.innerHTML="";
+
  const active=sites.filter(s=>s.active);
  document.getElementById("siteCount").textContent=active.length;
 
  active.forEach(site=>{
   const card=document.createElement("div");
   card.className="site-card";
+
   card.appendChild(imageElement(logoFor(site),site.name,"site-logo"));
 
   const name=document.createElement("div");
-  name.className="site-name";name.textContent=site.name;
+  name.className="site-name";
+  name.textContent=site.name;
   card.appendChild(name);
 
   const category=document.createElement("div");
-  category.className="site-category";category.textContent=site.category||"Movie";
+  category.className="site-category";
+  category.textContent=site.category||"Movie";
   card.appendChild(category);
 
   const tag=document.createElement("div");
-  tag.className="active-tag";tag.textContent="● Active";
+  tag.className="active-tag";
+  tag.textContent="● Active";
   card.appendChild(tag);
 
   card.onclick=()=>{
    const url=safeUrl(site.url);
    if(url!=="#")window.open(url,"_blank","noopener");
   };
+
   grid.appendChild(card);
  });
 
  if(!active.length){
   const empty=document.createElement("div");
-  empty.className="empty";empty.textContent="No websites available";
+  empty.className="empty";
+  empty.textContent="No websites available";
   grid.appendChild(empty);
  }
 
@@ -952,15 +866,19 @@ function renderHome(){
   my.appendChild(imageElement(appSettings.logo,appSettings.name,"site-logo"));
  }else{
   const icon=document.createElement("div");
-  icon.className="myapp-icon";icon.textContent="✦";
+  icon.className="myapp-icon";
+  icon.textContent="✦";
   my.appendChild(icon);
  }
+
  const name=document.createElement("div");
- name.className="site-name";name.textContent=appSettings.name||"My App";
+ name.className="site-name";
+ name.textContent=appSettings.name||"My App";
  my.appendChild(name);
 
  const sub=document.createElement("div");
- sub.className="site-category";sub.textContent="Application";
+ sub.className="site-category";
+ sub.textContent="Application";
  my.appendChild(sub);
 
  my.onclick=handleMyAppClick;
@@ -971,8 +889,11 @@ function renderHome(){
 function handleMyAppClick(){
  appClicks++;
  const required=Math.max(1,Number(loginSettings.clicks)||5);
+
  if(appClicks>=required){
-  appClicks=0;clearTimeout(clickTimer);openLogin();
+  appClicks=0;
+  clearTimeout(clickTimer);
+  openLogin();
  }else{
   clearTimeout(clickTimer);
   clickTimer=setTimeout(()=>appClicks=0,3000);
@@ -988,10 +909,15 @@ function openLogin(){
  document.getElementById("modalIp1").placeholder=loginSettings.placeholder1||"192.168.0.1";
  document.getElementById("modalIp2").placeholder=loginSettings.placeholder2||"192.168.0.2";
  document.getElementById("loginSubmit").textContent=loginSettings.buttonText||"Login";
- document.getElementById("modalIp2Field").classList.toggle("hidden",Number(loginSettings.count)!==2);
+
+ document.getElementById("modalIp2Field").classList.toggle(
+  "hidden",Number(loginSettings.count)!==2
+ );
+
  document.getElementById("modalIp1").value="";
  document.getElementById("modalIp2").value="";
  document.getElementById("loginError").textContent="";
+
  setTimeout(()=>document.getElementById("modalIp1").focus(),100);
 }
 function closeLogin(){
@@ -1006,11 +932,14 @@ function checkLogin(){
   ip2===String(loginSettings.ip2||"192.168.0.2").trim();
 
  if(firstCorrect&&secondCorrect){
-  closeLogin();admin=true;showAdmin();
+  closeLogin();
+  admin=true;
+  showAdmin();
  }else{
   document.getElementById("loginError").textContent="Incorrect IP Code. Try again.";
  }
 }
+
 document.getElementById("modalIp1").addEventListener("keydown",e=>{
  if(e.key==="Enter")checkLogin();
 });
@@ -1023,7 +952,8 @@ function showAdmin(){
  document.getElementById("homePage").classList.add("hidden");
  document.getElementById("adminPage").classList.remove("hidden");
  document.getElementById("headerStatus").textContent="Admin Mode";
- loadSettingsIntoForm();renderAdmin();
+ loadSettingsIntoForm();
+ renderAdmin();
 }
 function logoutAdmin(){
  admin=false;
@@ -1034,24 +964,28 @@ function logoutAdmin(){
 }
 function makeButton(text,cls,fn){
  const b=document.createElement("button");
- b.textContent=text;b.className=cls+" small";b.onclick=fn;
+ b.textContent=text;
+ b.className=cls+" small";
+ b.onclick=fn;
  return b;
 }
 function renderAdmin(){
  if(!admin)return;
+
  const search=(document.getElementById("adminSearch").value||"").toLowerCase();
  const status=document.getElementById("statusFilter").value;
  const category=document.getElementById("categoryFilter").value;
  const grid=document.getElementById("adminGrid");
- grid.innerHTML="";
 
+ grid.innerHTML="";
  document.getElementById("totalSites").textContent=sites.length;
  document.getElementById("activeSites").textContent=sites.filter(s=>s.active).length;
  document.getElementById("inactiveSites").textContent=sites.filter(s=>!s.active).length;
 
  const filtered=sites.filter(s=>{
   const matchText=(s.name+" "+s.url+" "+s.category).toLowerCase().includes(search);
-  const matchStatus=status==="all"||(status==="active"&&s.active)||(status==="inactive"&&!s.active);
+  const matchStatus=status==="all"||
+   (status==="active"&&s.active)||(status==="inactive"&&!s.active);
   const matchCategory=category==="all"||s.category===category;
   return matchText&&matchStatus&&matchCategory;
  });
@@ -1071,33 +1005,47 @@ function renderAdmin(){
 
   const details=document.createElement("div");
   details.style.minWidth="0";
+
   const name=document.createElement("div");
-  name.className="site-name";name.textContent=site.name;
+  name.className="site-name";
+  name.textContent=site.name;
+
   const cat=document.createElement("div");
   cat.className="site-category";
   cat.textContent=(site.category||"Movie")+" • "+(site.active?"Active":"Inactive");
-  details.append(name,cat);top.appendChild(details);card.appendChild(top);
+
+  details.append(name,cat);
+  top.appendChild(details);
+  card.appendChild(top);
 
   if(site.note){
    const note=document.createElement("div");
-   note.className="admin-note";note.textContent="🔖 "+site.note;
+   note.className="admin-note";
+   note.textContent="🔖 "+site.note;
    card.appendChild(note);
   }
 
   const actions=document.createElement("div");
   actions.className="admin-actions";
+
   actions.append(
    makeButton("Edit","secondary",()=>openSiteForm(site.id)),
    makeButton(site.active?"Inactive":"Active",site.active?"danger":"success",()=>{
-    site.active=!site.active;saveSites();renderAdmin();renderHome();
+    site.active=!site.active;
+    saveSites();
+    renderAdmin();
+    renderHome();
    }),
    makeButton("Delete","danger",()=>{
     if(confirm("Delete "+site.name+"?")){
      sites=sites.filter(s=>s.id!==site.id);
-     saveSites();renderAdmin();renderHome();
+     saveSites();
+     renderAdmin();
+     renderHome();
     }
    })
   );
+
   card.appendChild(actions);
   grid.appendChild(card);
  });
@@ -1106,6 +1054,7 @@ function renderAdmin(){
 /* WEBSITE EDIT */
 function openSiteForm(id){
  const site=sites.find(s=>s.id===id);
+
  document.getElementById("siteModalTitle").textContent=site?"Edit Website":"Add Website";
  document.getElementById("editSiteId").value=site?site.id:"";
  document.getElementById("siteName").value=site?site.name:"";
@@ -1114,6 +1063,7 @@ function openSiteForm(id){
  document.getElementById("siteCategory").value=site?site.category||"Movie":"Movie";
  document.getElementById("siteNote").value=site?site.note||"":"";
  document.getElementById("siteActive").checked=site?!!site.active:true;
+
  document.getElementById("siteModal").classList.remove("hidden");
 }
 function closeSiteForm(){
@@ -1123,23 +1073,36 @@ function saveSite(){
  const id=document.getElementById("editSiteId").value;
  const name=document.getElementById("siteName").value.trim();
  const url=document.getElementById("siteUrl").value.trim();
- if(!name||!url){alert("Please enter website name and URL.");return}
- if(safeUrl(url)==="#"){alert("Enter a valid http:// or https:// URL.");return}
+
+ if(!name||!url){
+  alert("Please enter website name and URL.");
+  return;
+ }
+ if(safeUrl(url)==="#"){
+  alert("Enter a valid http:// or https:// URL.");
+  return;
+ }
 
  const data={
-  id:id||uid(),name,url,
+  id:id||uid(),
+  name,url,
   logo:document.getElementById("siteLogo").value.trim(),
   category:document.getElementById("siteCategory").value,
   note:document.getElementById("siteNote").value.trim(),
   active:document.getElementById("siteActive").checked
  };
+
  if(id){
   const index=sites.findIndex(s=>s.id===id);
   if(index>=0)sites[index]=data;
  }else{
   sites.push(data);
  }
- saveSites();closeSiteForm();renderAdmin();renderHome();
+
+ saveSites();
+ closeSiteForm();
+ renderAdmin();
+ renderHome();
 }
 
 /* SETTINGS */
@@ -1148,14 +1111,17 @@ function loadSettingsIntoForm(){
  document.getElementById("loginIp1").value=loginSettings.ip1;
  document.getElementById("loginIp2").value=loginSettings.ip2;
  document.getElementById("clickCount").value=loginSettings.clicks;
+
  document.getElementById("myAppName").value=appSettings.name;
  document.getElementById("myAppLogo").value=appSettings.logo;
+
  document.getElementById("loginTitle").value=loginSettings.title;
  document.getElementById("loginLabel1").value=loginSettings.label1;
  document.getElementById("loginLabel2").value=loginSettings.label2;
  document.getElementById("loginPlaceholder1").value=loginSettings.placeholder1;
  document.getElementById("loginPlaceholder2").value=loginSettings.placeholder2;
  document.getElementById("loginButtonText").value=loginSettings.buttonText;
+
  updateIpSettingVisibility();
 }
 function updateIpSettingVisibility(){
@@ -1174,22 +1140,27 @@ function saveLoginSettings(){
  if(count===2&&!ip2){alert("Please enter second IP.");return}
  if(count===2&&ip1===ip2){alert("Use two different IP addresses.");return}
  if(!Number.isInteger(clicks)||clicks<1||clicks>100){
-  alert("Click count must be between 1 and 100.");return;
+  alert("Click count must be between 1 and 100.");
+  return;
  }
 
  loginSettings.count=count;
  loginSettings.ip1=ip1;
  loginSettings.ip2=ip2;
  loginSettings.clicks=clicks;
+
  saveLoginData();
  alert("Login settings saved.");
 }
 function saveAppSettings(){
  const name=document.getElementById("myAppName").value.trim();
  if(!name){alert("Enter My App name.");return}
+
  appSettings.name=name;
  appSettings.logo=document.getElementById("myAppLogo").value.trim();
- saveAppData();renderHome();
+
+ saveAppData();
+ renderHome();
  alert("My App settings saved.");
 }
 function saveLoginText(){
@@ -1199,6 +1170,7 @@ function saveLoginText(){
  loginSettings.placeholder1=document.getElementById("loginPlaceholder1").value.trim()||"192.168.0.1";
  loginSettings.placeholder2=document.getElementById("loginPlaceholder2").value.trim()||"192.168.0.2";
  loginSettings.buttonText=document.getElementById("loginButtonText").value.trim()||"Login";
+
  saveLoginData();
  alert("Login form text saved.");
 }
