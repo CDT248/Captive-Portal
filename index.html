@@ -7,14 +7,13 @@
 <meta name="theme-color" content="#080d19">
 <title>WebSpace</title>
 <style>
-:root{--bg:#080d19;--text:#f1f5ff;--muted:#899ab4}
+:root{--bg:#080d19;--text:#f1f5ff;--muted:#899ab4;--purple:#9278ff}
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;min-height:100%;overflow-x:hidden}
 body{background:radial-gradient(ellipse at 50% -20%,#25204d 0%,transparent 42%),var(--bg);color:var(--text);font-family:Arial,sans-serif;font-size:13px}
 button{font:inherit;cursor:pointer;border:0}
 header{height:60px;padding:0 22px;display:flex;align-items:center;justify-content:space-between;background:#0b1220ef;border-bottom:1px solid #293650;position:sticky;top:0;z-index:10;backdrop-filter:blur(16px)}
-.brand{font-size:21px;font-weight:850;letter-spacing:-.8px}
-.brand span{color:#a28dff}
+.brand{font-size:21px;font-weight:850;letter-spacing:-.8px}.brand span{color:#a28dff}
 .header-status{font-size:10px;color:#b5c2d8;background:#18243a;padding:7px 12px;border-radius:20px;border:1px solid #344361}
 .container{width:100%;max-width:1150px;margin:auto;padding:25px 20px}
 .heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:19px}
@@ -22,235 +21,148 @@ h2{font-size:20px;margin:0;font-weight:800}
 .count{font-size:10px;color:var(--muted);margin-top:6px}
 .refresh{background:#202f47;color:#e0e9f8;border:1px solid #3b506e;padding:8px 12px;border-radius:9px;font-size:10px;font-weight:700}
 .grid{width:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;align-items:stretch}
-.site-card{width:100%;min-width:0;min-height:145px;height:auto;padding:17px 11px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;position:relative;background:linear-gradient(145deg,#14243a,#101b2d);border:1px solid #30435f;border-radius:14px;box-shadow:0 5px 15px #0003;transition:.2s}
-.site-card:hover{transform:translateY(-3px);border-color:#9278ff;background:linear-gradient(145deg,#1b2b47,#142238)}
+.site-card{width:100%;min-width:0;min-height:145px;padding:17px 11px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;position:relative;background:linear-gradient(145deg,#14243a,#101b2d);border:1px solid #30435f;border-radius:14px;box-shadow:0 5px 15px #0003;transition:.2s}
+.site-card:hover{transform:translateY(-3px);border-color:#9278ff}
 .site-logo{display:block;width:48px;height:48px;flex:0 0 48px;object-fit:contain;padding:3px;border-radius:11px;background:#e8f4fa;margin:0 0 10px;border:1px solid #ffffff30}
-.site-name{width:100%;min-width:0;font-size:12px;font-weight:750;line-height:1.45;overflow-wrap:anywhere;white-space:normal}
+.site-name{width:100%;min-width:0;font-size:12px;font-weight:750;line-height:1.45;overflow-wrap:anywhere}
 .site-category{font-size:9px;color:#9eabc1;margin-top:5px}
 .active-tag{font-size:9px;color:#55ddb0;margin-top:6px}
-.myapp-card{border:1px solid #6658a8;background:linear-gradient(145deg,#24234b,#17233e);cursor:default}
-.myapp-card:hover{border-color:#6658a8;background:linear-gradient(145deg,#24234b,#17233e);transform:none}
+.myapp-card{border:1px solid #6658a8;background:linear-gradient(145deg,#24234b,#17233e)}
+.myapp-card:hover{border-color:#a28dff;background:linear-gradient(145deg,#302b60,#1b2b4b)}
 .myapp-icon{width:48px;height:48px;flex:0 0 48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;color:#e1f8ff;background:linear-gradient(145deg,#6355a8,#344e9a);margin-bottom:10px}
-.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:35px 15px;background:#111c2b;border:1px dashed #34445c;border-radius:13px}
-.loading{grid-column:1/-1;text-align:center;color:#b9c5da;padding:34px 15px;background:#111c2b;border:1px solid #293b55;border-radius:13px}
-.error{grid-column:1/-1;text-align:center;color:#ffb7c3;padding:25px 15px;background:#2b1722;border:1px solid #713247;border-radius:13px;line-height:1.7}
+.empty,.loading,.error{grid-column:1/-1;text-align:center;padding:30px 15px;border-radius:13px}
+.empty,.loading{color:var(--muted);background:#111c2b;border:1px dashed #34445c}
+.error{color:#ffb7c3;background:#2b1722;border:1px solid #713247;line-height:1.7}
 footer{text-align:center;padding:28px 12px;color:#71819a;font-size:9px}
 @media(max-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:600px){
-header{height:55px;padding:0 13px}
-.brand{font-size:19px}
-.header-status{font-size:9px;padding:6px 9px}
-.container{padding:17px 12px}
-.heading{margin-bottom:15px}
-h2{font-size:18px}
-.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-.site-card{min-height:135px;padding:13px 9px;border-radius:13px}
-.site-logo,.myapp-icon{width:43px;height:43px;flex-basis:43px;margin-bottom:9px}
-.site-name{font-size:11px}
-.site-category{font-size:9px}
-.active-tag{font-size:8px}
-}
-@media(max-width:360px){
-.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.site-card{min-height:130px;padding:12px 7px}
-.site-logo,.myapp-icon{width:39px;height:39px;flex-basis:39px}
-.site-name{font-size:10px}
-}
-.grid>*{min-width:0}
-.site-card img{object-fit:contain}
+@media(max-width:600px){header{height:55px;padding:0 13px}.brand{font-size:19px}.container{padding:17px 12px}.heading{margin-bottom:15px}h2{font-size:18px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.site-card{min-height:135px;padding:13px 9px}.site-logo,.myapp-icon{width:43px;height:43px;flex-basis:43px;margin-bottom:9px}.site-name{font-size:11px}}
+@media(max-width:360px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.site-card{min-height:130px;padding:12px 7px}.site-logo,.myapp-icon{width:39px;height:39px;flex-basis:39px}}
 </style>
 </head>
 <body>
-
 <header>
  <div class="brand">✦ <span>Web</span>Space</div>
  <div id="headerStatus" class="header-status">Connecting...</div>
 </header>
 
-<main id="homePage" class="container">
+<main class="container">
  <div class="heading">
-  <div>
-   <h2>Movie Websites</h2>
-   <div class="count"><span id="siteCount">0</span> websites available</div>
-  </div>
-  <button class="refresh" id="refreshButton" type="button" onclick="loadWebsites()">↻ Refresh</button>
+  <div><h2>Movie Websites</h2><div class="count"><span id="siteCount">0</span> websites available</div></div>
+  <button class="refresh" id="refreshButton" onclick="loadWebsites()">↻ Refresh</button>
  </div>
- <div class="grid" id="customerGrid">
-  <div class="loading">Loading websites from Google Sheets...</div>
- </div>
+ <div class="grid" id="customerGrid"><div class="loading">Loading websites from Google Sheets...</div></div>
 </main>
-
 <footer>WebSpace • Website Collection</footer>
 
 <script>
-/* WEBSPACE CUSTOMER DASHBOARD
-   Website records are loaded only from Google Sheets.
-   Admin management is handled by separate admin.html.
-*/
+const API_URL="https://script.google.com/macros/s/AKfycbxuRA_9xrypr6gkiyyuVbKs1anHDa6NgDMG1pBJPrUQJvLWU9IEqsPfy15j_MrHm7-qJw/exec";
 
-const API_URL = "https://script.google.com/macros/s/AKfycbxuRA_9xrypr6gkiyyuVbKs1anHDa6NgDMG1pBJPrUQJvLWU9IEqsPfy15j_MrHm7-qJw/exec";
-
-let sites = [];
-let appSettings = {name:"My App",logo:""};
-let loading = false;
+let sites=[];
+let appSettings={name:"My App",logo:"",clickCount:5};
+let loading=false;
+let appClicks=0;
+let appClickTimer=null;
 
 function jsonp(action,params={}){
  return new Promise((resolve,reject)=>{
-  const callbackName =
-   "__webspace_customer_"+Date.now()+"_"+Math.random().toString(36).slice(2);
-
+  const cb="__webspace_"+Date.now()+"_"+Math.random().toString(36).slice(2);
   const script=document.createElement("script");
-
-  const query=new URLSearchParams({
-   action,...params,callback:callbackName,_:Date.now()
-  });
-
-  const timer=setTimeout(()=>{
-   cleanup();
-   reject(new Error("API timeout"));
-  },15000);
-
-  function cleanup(){
-   clearTimeout(timer);
-   delete window[callbackName];
-   if(script.parentNode)script.parentNode.removeChild(script);
-  }
-
-  window[callbackName]=(data)=>{
-   cleanup();
-   resolve(data);
-  };
-
-  script.onerror=()=>{
-   cleanup();
-   reject(new Error(
-    "Google Sheets API could not be reached. Check Apps Script deployment and JSONP support."
-   ));
-  };
-
+  const query=new URLSearchParams({action,...params,callback:cb,_:Date.now()});
+  const timer=setTimeout(()=>{cleanup();reject(new Error("API timeout"));},15000);
+  function cleanup(){clearTimeout(timer);delete window[cb];script.remove();}
+  window[cb]=data=>{cleanup();resolve(data);};
+  script.onerror=()=>{cleanup();reject(new Error("Google Sheets API connection failed."));};
   script.src=API_URL+"?"+query.toString();
   document.head.appendChild(script);
  });
 }
 
 function mapWebsite(row){
- const status=String(
-  row.status??row.Status??row.active??row.Active??"Active"
- ).trim().toLowerCase();
-
- const active=!(
-  status==="inactive"||
-  status==="false"||
-  status==="0"||
-  status==="no"
- );
-
+ const status=String(row.status??row.Status??row.active??row.Active??"Active").trim().toLowerCase();
  return {
   id:String(row.id??row.ID??""),
   name:String(row.name??row["Website Name"]??row.websiteName??"").trim(),
   url:String(row.url??row["Website URL"]??row.websiteUrl??"").trim(),
   logo:String(row.logo??row["Logo URL"]??row.logoUrl??"").trim(),
   category:String(row.category??row.Category??"Other").trim()||"Other",
-  active
+  active:!["inactive","false","0","no"].includes(status)
  };
 }
-
 function safeUrl(value){
- try{
-  const url=new URL(value);
-  return ["http:","https:"].includes(url.protocol)?url.href:"";
- }catch(error){
-  return "";
- }
+ try{const u=new URL(value);return ["http:","https:"].includes(u.protocol)?u.href:"";}
+ catch(e){return "";}
 }
-
 function favicon(url){
- try{
-  return "https://www.google.com/s2/favicons?domain="+
-   encodeURIComponent(new URL(url).hostname)+"&sz=128";
- }catch(error){
-  return "";
- }
+ try{return "https://www.google.com/s2/favicons?domain="+encodeURIComponent(new URL(url).hostname)+"&sz=128";}
+ catch(e){return "";}
 }
-
 function imageElement(src,name){
  const img=document.createElement("img");
- img.className="site-logo";
- img.src=src||"";
- img.alt=name||"Website logo";
- img.loading="lazy";
-
- img.onerror=function(){
-  this.onerror=null;
-  this.style.display="none";
- };
-
+ img.className="site-logo";img.src=src||"";img.alt=name||"Website logo";img.loading="lazy";
+ img.onerror=function(){this.onerror=null;this.style.display="none";};
  return img;
+}
+
+function handleMyAppClick(){
+ appClicks++;
+ clearTimeout(appClickTimer);
+
+ if(appClicks>=appSettings.clickCount){
+  appClicks=0;
+  window.location.href="admin.html";
+  return;
+ }
+
+ appClickTimer=setTimeout(()=>{appClicks=0;},3000);
 }
 
 function renderHome(){
  const grid=document.getElementById("customerGrid");
  grid.replaceChildren();
 
- const active=sites.filter(site=>
-  site.active&&site.name&&safeUrl(site.url)
- );
-
+ const active=sites.filter(s=>s.active&&s.name&&safeUrl(s.url));
  document.getElementById("siteCount").textContent=String(active.length);
 
- if(active.length===0){
+ if(!active.length){
   const empty=document.createElement("div");
   empty.className="empty";
   empty.textContent="No websites available";
   grid.appendChild(empty);
  }else{
-
   active.forEach(site=>{
    const card=document.createElement("div");
    card.className="site-card";
    card.tabIndex=0;
    card.setAttribute("role","link");
-
-   card.appendChild(
-    imageElement(site.logo||favicon(site.url),site.name)
-   );
+   card.appendChild(imageElement(site.logo||favicon(site.url),site.name));
 
    const name=document.createElement("div");
-   name.className="site-name";
-   name.textContent=site.name;
+   name.className="site-name";name.textContent=site.name;
    card.appendChild(name);
 
    const category=document.createElement("div");
-   category.className="site-category";
-   category.textContent=site.category;
+   category.className="site-category";category.textContent=site.category;
    card.appendChild(category);
 
    const tag=document.createElement("div");
-   tag.className="active-tag";
-   tag.textContent="● Active";
+   tag.className="active-tag";tag.textContent="● Active";
    card.appendChild(tag);
 
-   const open=()=>{
-    window.open(safeUrl(site.url),"_blank","noopener,noreferrer");
-   };
-
+   const open=()=>window.open(safeUrl(site.url),"_blank","noopener,noreferrer");
    card.addEventListener("click",open);
-
-   card.addEventListener("keydown",event=>{
-    if(event.key==="Enter"||event.key===" "){
-     event.preventDefault();
-     open();
-    }
+   card.addEventListener("keydown",e=>{
+    if(e.key==="Enter"||e.key===" "){e.preventDefault();open();}
    });
-
    grid.appendChild(card);
   });
  }
 
- // My App card stays at the end.
- // It does not open the Admin Dashboard.
+ // My App card always appears last.
  const my=document.createElement("div");
  my.className="site-card myapp-card";
+ my.tabIndex=0;
+ my.setAttribute("role","button");
+ my.title="Click the configured number of times to open Admin Login";
 
  if(appSettings.logo){
   my.appendChild(imageElement(appSettings.logo,appSettings.name));
@@ -271,12 +183,15 @@ function renderHome(){
  sub.textContent="Application";
  my.appendChild(sub);
 
+ my.addEventListener("click",handleMyAppClick);
+ my.addEventListener("keydown",e=>{
+  if(e.key==="Enter"||e.key===" "){e.preventDefault();handleMyAppClick();}
+ });
  grid.appendChild(my);
 }
 
 async function loadWebsites(){
  if(loading)return;
-
  loading=true;
 
  const button=document.getElementById("refreshButton");
@@ -286,64 +201,43 @@ async function loadWebsites(){
  button.disabled=true;
  button.textContent="Loading...";
  status.textContent="Connecting...";
-
- grid.innerHTML=
-  '<div class="loading">Loading websites from Google Sheets...</div>';
-
+ grid.innerHTML='<div class="loading">Loading websites from Google Sheets...</div>';
  document.getElementById("siteCount").textContent="0";
 
  try{
   const result=await jsonp("getPublicData");
-
-  if(!result||result.success!==true){
-   throw new Error(
-    result&&result.error?result.error:"Invalid response from Google Sheets"
-   );
-  }
-
-  if(!Array.isArray(result.websites)){
-   throw new Error("The API response does not contain a websites list.");
-  }
+  if(!result||result.success!==true)throw new Error(result?.message||"Invalid API response");
+  if(!Array.isArray(result.websites))throw new Error("Website list missing");
 
   sites=result.websites.map(mapWebsite);
 
-  const settings=result.settings||{};
+  const s=result.settings||{};
+  const clickCount=Number(s.myAppClickCount??s.MY_APP_CLICK_COUNT??5);
 
   appSettings={
-   name:String(settings.myAppName||"My App"),
-   logo:String(settings.myAppLogo||"")
+   name:String(s.myAppName||s.MY_APP_NAME||"My App"),
+   logo:String(s.myAppLogo||s.MY_APP_LOGO||""),
+   clickCount:Number.isFinite(clickCount)&&clickCount>=1?Math.floor(clickCount):5
   };
 
   renderHome();
   status.textContent="Connected";
-
  }catch(error){
-
-  // No demo cards or stale records when Sheet loading fails.
   sites=[];
   grid.innerHTML="";
-
   document.getElementById("siteCount").textContent="0";
-
   const message=document.createElement("div");
   message.className="error";
-
-  message.textContent=
-   "webeSpace Data Are loaded";
-
+  message.textContent="Google Sheets থেকে Data Load করা যায়নি। Apps Script Deployment এবং API setup পরীক্ষা করুন।";
   grid.appendChild(message);
-
   status.textContent="Connection Error";
-
-  console.error("WebSpace load error:",error);
-
+  console.error(error);
  }finally{
   loading=false;
   button.disabled=false;
   button.textContent="↻ Refresh";
  }
 }
-
 loadWebsites();
 </script>
 </body>
