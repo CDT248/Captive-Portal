@@ -4,1268 +4,1102 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WebSpace - Admin Dashboard</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<meta name="theme-color" content="#090d17">
+<title>WebSpace Admin Dashboard</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
 <style>
 :root{
-  --bg:#090d17;
-  --panel:#101725;
-  --panel2:#121b2b;
-  --border:#202b3d;
-  --text:#f2f6fc;
-  --muted:#8492a8;
-  --green:#20c477;
-  --green2:#12a961;
-  --red:#f05c6b;
-  --blue:#4285f4;
-  --shadow:0 10px 30px rgba(0,0,0,.18);
+ --bg:#090d17;
+ --panel:#111a29;
+ --panel2:#151f30;
+ --border:#263348;
+ --text:#f2f6fc;
+ --muted:#8796aa;
+ --green:#20c477;
+ --red:#f05d70;
+ --blue:#5798ff;
 }
-
 *{box-sizing:border-box}
 body{
-  margin:0;
-  font-family:Inter,Arial,sans-serif;
-  background:var(--bg);
-  color:var(--text);
-  min-height:100vh;
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Inter,Arial,sans-serif;font-size:13px;
 }
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
 
-/* TOP BAR */
-.topbar{
-  height:68px;
-  background:#080c15;
-  border-bottom:1px solid #1b2432;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:0 24px;
-  position:sticky;
-  top:0;
-  z-index:20;
+/* LOGIN */
+#loginScreen{
+ min-height:100vh;display:grid;place-items:center;padding:20px;
+ background:
+ radial-gradient(circle at 20% 15%,#183a36 0,transparent 35%),
+ radial-gradient(circle at 85% 85%,#192b4b 0,transparent 35%),
+ #090d17;
+}
+.login-card{
+ width:min(410px,100%);padding:34px;
+ background:rgba(17,26,41,.96);
+ border:1px solid #2b3b50;border-radius:22px;
+ box-shadow:0 25px 80px #0008;
+}
+.login-logo{
+ width:58px;height:58px;border-radius:18px;
+ display:grid;place-items:center;font-size:25px;
+ color:white;background:linear-gradient(135deg,#25d17d,#0e9e5b);
+ box-shadow:0 8px 25px #17b86b44;margin-bottom:23px;
+}
+.login-card h1{font-size:25px;margin:0 0 8px}
+.login-card .subtitle{color:var(--muted);font-size:12px;margin-bottom:27px}
+.field{margin-bottom:16px}
+.field label{
+ display:block;color:#b8c5d7;font-size:11px;
+ font-weight:650;margin-bottom:8px;
+}
+.field input,.field select,.field textarea{
+ width:100%;padding:13px 14px;
+ color:var(--text);background:#0b1320;
+ border:1px solid #2a394e;border-radius:10px;
+ outline:none;transition:.2s;
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+ border-color:#20c477;box-shadow:0 0 0 3px #20c47718;
+}
+.password-wrap{position:relative}
+.password-wrap input{padding-right:45px}
+.password-toggle{
+ position:absolute;right:13px;top:50%;transform:translateY(-50%);
+ border:0;background:none;color:#8392a8;
+}
+.login-btn{
+ width:100%;padding:14px;border:0;border-radius:11px;
+ background:linear-gradient(135deg,#24ce7b,#0fa15e);
+ color:white;font-weight:750;margin-top:5px;
+ box-shadow:0 8px 25px #12b76a30;
+}
+.login-btn:hover{filter:brightness(1.1)}
+.login-error{display:none;color:#ff8290;font-size:11px;margin-top:13px}
+.login-footer{text-align:center;color:#64738a;font-size:10px;margin-top:23px}
+
+/* HEADER */
+header{
+ height:68px;padding:0 25px;display:flex;align-items:center;
+ justify-content:space-between;background:#080c15;
+ border-bottom:1px solid #1d2939;position:sticky;top:0;z-index:5;
 }
 .brand{display:flex;align-items:center;gap:11px}
 .brand-logo{
-  width:40px;height:40px;
-  background:linear-gradient(135deg,#24d17b,#119e5b);
-  border-radius:12px;
-  display:grid;place-items:center;
-  color:white;font-size:19px;
+ width:40px;height:40px;border-radius:12px;
+ display:grid;place-items:center;color:white;
+ background:linear-gradient(135deg,#24d17b,#119e5b);font-size:18px;
 }
-.brand-name{font-size:15px;font-weight:800}
+.brand-name{font-size:14px;font-weight:800}
 .brand-sub{font-size:10px;color:#78869b;margin-top:3px}
-.top-right{display:flex;align-items:center;gap:12px}
-.admin-info{text-align:right}
-.admin-info strong{font-size:12px;display:block}
-.admin-info small{font-size:10px;color:var(--muted)}
+.header-right{display:flex;align-items:center;gap:10px}
+.admin-label{text-align:right}
+.admin-label strong{display:block;font-size:11px}
+.admin-label small{font-size:10px;color:var(--muted)}
 .icon-btn{
-  width:40px;height:40px;
-  border:1px solid var(--border);
-  border-radius:12px;
-  background:#111827;
-  color:#e5edf8;
-  display:grid;place-items:center;
+ width:39px;height:39px;border:1px solid var(--border);
+ border-radius:11px;background:#121b2a;color:#b9c8da;
 }
-.icon-btn:hover{border-color:#53647b;background:#182235}
 
 /* MAIN */
-.main{
-  max-width:1600px;
-  margin:auto;
-  padding:27px;
+main{max-width:1650px;margin:auto;padding:27px}
+.heading{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:15px;margin-bottom:20px;
 }
-.heading-row{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
-  margin-bottom:18px;
+.heading h2{font-size:25px;margin:0;font-weight:800}
+.muted{font-size:12px;color:var(--muted);margin-top:6px}
+.primary{
+ border:0;border-radius:10px;padding:12px 16px;
+ color:white;font-size:11px;font-weight:750;
+ background:linear-gradient(135deg,#24ce7b,#109f5d);
 }
-h1{font-size:25px;margin:0;font-weight:800;letter-spacing:-.7px}
-.subtitle{font-size:12px;color:var(--muted);margin-top:6px}
-.primary-btn{
-  background:linear-gradient(135deg,#21c977,#12a45e);
-  border:0;color:#fff;
-  padding:13px 17px;
-  border-radius:11px;
-  font-size:12px;font-weight:700;
-  display:inline-flex;align-items:center;gap:9px;
-  box-shadow:0 5px 15px rgba(20,190,105,.12);
+.secondary{
+ border:1px solid var(--border);border-radius:9px;
+ padding:10px 13px;color:#dce5f2;background:#151f30;
+ font-size:11px;font-weight:650;
 }
-.primary-btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
-.secondary-btn{
-  border:1px solid var(--border);
-  color:#dce5f2;
-  background:#141d2c;
-  padding:10px 13px;
-  border-radius:9px;
-  font-size:12px;font-weight:600;
+.danger{
+ border:1px solid #693341;background:#351d29;
+ color:#ff8996;border-radius:9px;padding:10px 13px;
+ font-size:11px;font-weight:700;
 }
-.secondary-btn:hover{border-color:#53647b}
 
 /* STATS */
-.stats{
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-  margin-bottom:14px;
-}
+.stats{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:17px}
 .stat{
-  min-width:105px;
-  height:64px;
-  border:1px solid var(--border);
-  border-radius:13px;
-  background:linear-gradient(145deg,#111a29,#0d1420);
-  padding:10px;
-  display:flex;align-items:center;gap:9px;
+ min-width:110px;height:65px;border:1px solid var(--border);
+ border-radius:13px;background:#101927;padding:10px;
+ display:flex;align-items:center;gap:10px;
 }
 .stat-icon{
-  width:30px;height:30px;
-  border-radius:9px;
-  display:grid;place-items:center;
-  font-size:12px;
+ width:32px;height:32px;border-radius:9px;
+ display:grid;place-items:center;background:#172b48;color:var(--blue);
 }
-.stat.total .stat-icon{background:#162a48;color:#5c9bff}
-.stat.active .stat-icon{background:#10352b;color:#32d68b}
-.stat.inactive .stat-icon{background:#351b28;color:#ff6978}
-.stat-label{font-size:8px;color:#8996aa;text-transform:uppercase}
-.stat-number{font-size:18px;font-weight:800;margin-top:2px}
+.stat.active .stat-icon{background:#10372c;color:#39d68b}
+.stat.inactive .stat-icon{background:#351d29;color:#ff7182}
+.stat small{display:block;font-size:8px;color:#8c9aaf;text-transform:uppercase}
+.stat b{font-size:18px}
 
-/* FILTERS */
+/* FILTER */
 .toolbar{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  flex-wrap:wrap;
-  margin:14px 0 15px;
+ display:flex;justify-content:space-between;align-items:center;
+ gap:12px;flex-wrap:wrap;margin:17px 0;
 }
 .filters{display:flex;gap:7px;flex-wrap:wrap}
-.filter-btn{
-  padding:9px 12px;
-  border:1px solid var(--border);
-  border-radius:9px;
-  background:#101827;
-  color:#aab7c9;
-  font-size:10px;
-  font-weight:600;
+.filter{
+ padding:9px 13px;border:1px solid var(--border);
+ border-radius:9px;background:#101827;color:#aab8ca;font-size:10px;
 }
-.filter-btn.active{
-  background:#10352b;
-  border-color:#1a674a;
-  color:#4de49a;
+.filter.active{background:#10372c;border-color:#1b694a;color:#4de49a}
+.search{
+ width:min(310px,100%);height:41px;display:flex;align-items:center;
+ gap:10px;padding:0 12px;border:1px solid var(--border);
+ border-radius:11px;background:#101725;color:#8293aa;
 }
-.search-wrap{
-  width:min(310px,100%);
-  height:40px;
-  display:flex;align-items:center;gap:10px;
-  padding:0 12px;
-  border:1px solid var(--border);
-  border-radius:11px;
-  background:#101725;
-  color:#7f91aa;
-}
-.search-wrap input{
-  border:0;outline:0;background:transparent;
-  color:var(--text);width:100%;font-size:11px;
-}
-.search-wrap input::placeholder{color:#75839a}
+.search input{border:0;outline:0;background:transparent;color:white;width:100%;font-size:11px}
 
 /* WEBSITE CARDS */
-.website-grid{
-  display:grid;
-  grid-template-columns:repeat(5,minmax(0,1fr));
-  gap:13px;
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}
+.card{
+ min-width:0;min-height:205px;padding:14px;
+ background:linear-gradient(145deg,#111a28,#0d1420);
+ border:1px solid #202d3e;border-radius:16px;
+ display:flex;flex-direction:column;
 }
-.website-card{
-  min-width:0;
-  background:linear-gradient(145deg,#111a28,#0d1420);
-  border:1px solid #202b3b;
-  border-radius:17px;
-  padding:15px;
-  min-height:193px;
-  display:flex;
-  flex-direction:column;
-  transition:.2s;
-}
-.website-card:hover{
-  border-color:#35445a;
-  transform:translateY(-2px);
-  box-shadow:var(--shadow);
-}
-.website-card.inactive{border-color:#3b2633}
-.card-top{display:flex;align-items:center;gap:11px;min-width:0}
-.website-logo{
-  width:43px;height:43px;
-  border-radius:12px;
-  object-fit:contain;
-  flex-shrink:0;
-  background:#fff;
-  padding:3px;
+.card.inactive{border-color:#492b38}
+.card-top{display:flex;align-items:center;gap:10px}
+.logo,.logo-fallback{
+ width:43px;height:43px;flex-shrink:0;
+ border-radius:11px;object-fit:contain;background:white;padding:3px;
 }
 .logo-fallback{
-  width:43px;height:43px;
-  border-radius:12px;
-  background:#18243a;
-  color:#65a3ff;
-  display:grid;place-items:center;
-  font-size:17px;flex-shrink:0;
+ display:grid;place-items:center;color:#62a2ff;
+ background:#18243a;font-size:17px;
 }
-.card-title-wrap{min-width:0;flex:1}
-.card-title{
-  font-size:13px;
-  font-weight:750;
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
+.card-info{min-width:0}
+.card-name{
+ font-size:12px;font-weight:750;white-space:nowrap;
+ overflow:hidden;text-overflow:ellipsis;
 }
 .status{
-  display:inline-flex;align-items:center;gap:5px;
-  padding:4px 7px;
-  border-radius:6px;
-  font-size:9px;
-  margin-top:6px;
-  font-weight:650;
+ display:inline-flex;align-items:center;gap:5px;
+ padding:4px 7px;border-radius:6px;font-size:9px;margin-top:6px;
 }
-.status.active{color:#48d994;background:#10352a}
-.status.inactive{color:#ff7886;background:#351b28}
+.status.active{background:#10372c;color:#4be09a}
+.status.inactive{background:#351d29;color:#ff7c8b}
 .card-url{
-  color:#91a0b5;
-  font-size:10px;
-  margin-top:13px;
-  overflow:hidden;
-  text-overflow:ellipsis;
-  white-space:nowrap;
-  min-height:15px;
+ color:#91a0b5;font-size:10px;margin-top:13px;
+ overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
 }
-.tags{
-  display:flex;gap:5px;flex-wrap:wrap;
-  margin-top:auto;
-  padding-top:14px;
-}
+.tags{margin-top:auto;padding-top:13px}
 .tag{
-  font-size:9px;
-  color:#9baac0;
-  border:1px solid #202c3d;
-  background:#111b2a;
-  padding:4px 6px;
-  border-radius:5px;
+ font-size:9px;color:#a4b2c6;border:1px solid #263448;
+ background:#111c2b;padding:4px 7px;border-radius:5px;
 }
-.card-actions{
-  display:flex;gap:8px;
-  margin-top:11px;
-}
+.card-actions{display:flex;gap:7px;margin-top:10px}
 .open-btn{
-  flex:1;
-  min-width:0;
-  height:35px;
-  border:1px solid #164a3b;
-  background:#102a28;
-  color:#4de39a;
-  border-radius:9px;
-  font-size:10px;font-weight:700;
+ flex:1;height:34px;border:1px solid #18513e;
+ background:#102b28;color:#4ce29a;border-radius:9px;
+ font-size:10px;font-weight:700;
 }
-.open-btn:hover{background:#164137}
 .inactive .open-btn{
-  background:#151d2a;
-  border-color:#263143;
-  color:#9aabc0;
+ background:#151e2b;border-color:#293548;color:#94a5ba;
 }
-.edit-btn{
-  width:36px;height:35px;
-  border:1px solid #293548;
-  background:#151e2d;
-  color:#b8c6d9;
-  border-radius:9px;
+.edit-btn,.toggle-btn{
+ width:36px;height:34px;border:1px solid #29384c;
+ background:#151f30;color:#c2cee0;border-radius:9px;
 }
-.edit-btn:hover{color:#fff;border-color:#60728c}
-
-/* EMPTY / LOADING */
-.message{
-  grid-column:1/-1;
-  text-align:center;
-  padding:45px 15px;
-  border:1px dashed #29364a;
-  border-radius:14px;
-  color:var(--muted);
-  font-size:12px;
+.toggle-btn{width:39px}
+.toggle-btn.go-inactive{color:#ff8793}
+.toggle-btn.go-active{color:#48e09b}
+.empty{
+ grid-column:1/-1;text-align:center;padding:45px 15px;
+ border:1px dashed #29364a;border-radius:14px;color:var(--muted);
 }
-.message i{font-size:25px;margin-bottom:12px;display:block}
-.loading{opacity:.7}
-
-/* LOGIN */
-.login-screen{
-  min-height:100vh;
-  display:grid;place-items:center;
-  padding:20px;
-  background:radial-gradient(circle at 50% 30%,#17263a 0,#090d17 55%);
-}
-.login-box{
-  width:min(390px,100%);
-  background:#111a29;
-  border:1px solid #263348;
-  border-radius:19px;
-  padding:29px;
-  box-shadow:0 25px 70px rgba(0,0,0,.35);
-}
-.login-logo{
-  width:52px;height:52px;border-radius:15px;
-  background:linear-gradient(135deg,#24d17b,#119e5b);
-  display:grid;place-items:center;
-  font-size:22px;margin-bottom:18px;
-}
-.login-box h2{font-size:22px;margin:0 0 7px}
-.login-box p{font-size:12px;color:var(--muted);margin:0 0 22px}
-.field{margin-bottom:14px}
-.field label{
-  display:block;font-size:11px;
-  color:#aebbd0;font-weight:650;margin-bottom:7px;
-}
-.field input,.field select,.field textarea{
-  width:100%;
-  border:1px solid #2a374b;
-  border-radius:9px;
-  background:#0b1320;
-  color:#f2f6fc;
-  padding:12px;
-  outline:0;
-  font-size:12px;
-}
-.field input:focus,.field select:focus,.field textarea:focus{
-  border-color:#20b975;
-}
-.field textarea{min-height:75px;resize:vertical}
-.login-submit{width:100%;justify-content:center;margin-top:5px}
-.error-text{font-size:11px;color:#ff7180;margin-top:12px;display:none}
 
 /* MODALS */
 .modal{
-  position:fixed;inset:0;
-  background:rgba(0,0,0,.72);
-  backdrop-filter:blur(5px);
-  display:none;
-  align-items:center;justify-content:center;
-  padding:15px;z-index:50;
+ position:fixed;inset:0;background:#000b;backdrop-filter:blur(6px);
+ display:none;align-items:center;justify-content:center;
+ padding:15px;z-index:20;
 }
 .modal.show{display:flex}
 .modal-box{
-  width:min(480px,100%);
-  max-height:90vh;overflow:auto;
-  background:#111a29;
-  border:1px solid #2b394d;
-  border-radius:17px;
-  padding:20px;
-  box-shadow:0 25px 80px rgba(0,0,0,.45);
+ width:min(470px,100%);max-height:90vh;overflow:auto;
+ background:#111a29;border:1px solid #2c3b50;
+ border-radius:18px;padding:21px;
+ box-shadow:0 25px 80px #0008;
 }
 .modal-head{
-  display:flex;align-items:center;
-  justify-content:space-between;
-  margin-bottom:19px;
+ display:flex;align-items:center;justify-content:space-between;
+ gap:10px;margin-bottom:19px;
 }
 .modal-head h3{font-size:16px;margin:0}
 .close-btn{
-  width:32px;height:32px;
-  border:1px solid var(--border);
-  background:#182235;color:#aebbd0;
-  border-radius:8px;
+ width:32px;height:32px;border:1px solid var(--border);
+ background:#182235;color:#bdc9da;border-radius:8px;
 }
 .modal-actions{
-  display:flex;justify-content:flex-end;
-  gap:8px;margin-top:18px;
+ display:flex;justify-content:space-between;align-items:center;
+ gap:8px;margin-top:19px;
 }
-.danger-btn{
-  border:1px solid #66303b;
-  background:#351b28;color:#ff8290;
-  border-radius:9px;padding:10px 13px;
-  font-size:11px;font-weight:700;
-}
+.modal-actions-right{display:flex;gap:8px;margin-left:auto}
+.field textarea{min-height:75px;resize:vertical}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* CONFIRMATION */
+.confirm-box{text-align:center;padding:12px 5px 4px}
+.confirm-icon{
+ width:58px;height:58px;border-radius:18px;margin:0 auto 16px;
+ display:grid;place-items:center;font-size:23px;
+ background:#352a1a;color:#ffc66b;
+}
+.confirm-icon.red{background:#351d29;color:#ff7c8b}
+.confirm-icon.green{background:#10372c;color:#4de49a}
+.confirm-box h3{font-size:18px;margin:0 0 9px}
+.confirm-box p{color:#9ba9bc;font-size:11px;line-height:1.7;margin:0 auto;max-width:330px}
+.confirm-actions{display:flex;justify-content:center;gap:9px;margin-top:23px}
+.confirm-actions button{min-width:110px}
+
+/* SETTINGS SWITCH */
+.switch-row{
+ display:flex;align-items:center;justify-content:space-between;
+ padding:13px;border:1px solid var(--border);
+ border-radius:10px;background:#0c1421;margin:8px 0 17px;
+}
+.switch-row strong{display:block;font-size:12px}
+.switch-row small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.switch{position:relative;width:43px;height:24px}
+.switch input{opacity:0;width:0;height:0}
+.slider{position:absolute;inset:0;background:#39465a;border-radius:20px;transition:.2s}
+.slider:before{
+ content:"";position:absolute;width:18px;height:18px;
+ left:3px;top:3px;background:white;border-radius:50%;transition:.2s;
+}
+.switch input:checked+.slider{background:#18b96c}
+.switch input:checked+.slider:before{transform:translateX(19px)}
+
+/* TOAST */
 .toast{
-  position:fixed;bottom:22px;right:22px;
-  background:#142b27;border:1px solid #216447;
-  color:#65e6a7;padding:12px 16px;
-  border-radius:10px;font-size:12px;
-  z-index:100;display:none;
-  box-shadow:var(--shadow);
+ position:fixed;right:20px;bottom:20px;z-index:40;
+ background:#142b27;border:1px solid #216447;color:#65e6a7;
+ padding:13px 17px;border-radius:11px;font-size:11px;
+ display:none;box-shadow:0 8px 30px #0005;
 }
 .toast.error{background:#321c26;border-color:#70303e;color:#ff8b98}
 
-@media(max-width:1250px){
-  .website-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-}
-@media(max-width:950px){
-  .website-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-}
+@media(max-width:1250px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:950px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:650px){
-  .topbar{padding:0 14px;height:62px}
-  .main{padding:20px 13px}
-  h1{font-size:22px}
-  .heading-row{align-items:flex-start}
-  .primary-btn{padding:11px 12px}
-  .website-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-  .website-card{padding:11px;min-height:190px;border-radius:13px}
-  .website-logo,.logo-fallback{width:38px;height:38px}
-  .card-title{font-size:11px}
-  .card-url{font-size:9px}
-  .stat{min-width:calc(33.33% - 6px);flex:1;padding:8px}
-  .stat-number{font-size:16px}
-  .stat-label{font-size:7px}
-  .toolbar{align-items:stretch}
-  .search-wrap{width:100%}
-  .form-row{grid-template-columns:1fr}
+ header{padding:0 13px;height:62px}
+ main{padding:20px 13px}
+ .heading{align-items:flex-start}
+ .heading h2{font-size:22px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .card{padding:10px;min-height:195px}
+ .stat{min-width:calc(33.33% - 7px);flex:1;padding:8px}
+ .stat b{font-size:16px}
+ .toolbar{align-items:stretch}
+ .search{width:100%}
+ .form-row{grid-template-columns:1fr}
 }
 @media(max-width:360px){
-  .website-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .website-card{padding:9px}
-  .card-top{gap:7px}
-  .website-logo,.logo-fallback{width:34px;height:34px}
-  .card-title{font-size:10px}
-  .tag{font-size:8px}
-  .open-btn{font-size:9px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .card{padding:8px}
+ .card-name{font-size:10px}
+ .logo,.logo-fallback{width:37px;height:37px}
 }
 </style>
 </head>
 
 <body>
 
-<!-- LOGIN SCREEN -->
-<section class="login-screen" id="loginScreen">
-  <div class="login-box">
-    <div class="login-logo"><i class="fa-solid fa-layer-group"></i></div>
-    <h2 id="loginHeading">WebSpace Admin</h2>
-    <p>Sign in to manage your website collection.</p>
+<!-- LOGIN -->
+<section id="loginScreen">
+ <div class="login-card">
+  <div class="login-logo"><i class="fa-solid fa-layer-group"></i></div>
+  <h1>Welcome Back</h1>
+  <div class="subtitle">Sign in to your WebSpace administration panel.</div>
 
-    <div class="field">
-      <label>Admin Login Code</label>
-      <input id="loginCode" type="password" placeholder="Enter admin code" autocomplete="current-password">
-    </div>
-
-    <button class="primary-btn login-submit" id="loginButton" onclick="login()">
-      <i class="fa-solid fa-right-to-bracket"></i> Login to Dashboard
+  <div class="field">
+   <label>ADMIN LOGIN CODE</label>
+   <div class="password-wrap">
+    <input id="loginCode" type="password" placeholder="Enter your admin code">
+    <button class="password-toggle" type="button" onclick="togglePassword()">
+     <i id="passwordEye" class="fa-solid fa-eye"></i>
     </button>
-    <div class="error-text" id="loginError"></div>
+   </div>
   </div>
+
+  <button class="login-btn" id="loginButton" onclick="login()">
+   <i class="fa-solid fa-right-to-bracket"></i> Login to Dashboard
+  </button>
+  <div class="login-error" id="loginError"></div>
+  <div class="login-footer">SECURE ADMIN ACCESS · WEBSPACE</div>
+ </div>
 </section>
 
 <!-- DASHBOARD -->
 <div id="dashboard" style="display:none">
 
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-logo"><i class="fa-solid fa-layer-group"></i></div>
-      <div>
-        <div class="brand-name">WebSpace</div>
-        <div class="brand-sub">Management Dashboard</div>
-      </div>
-    </div>
+<header>
+ <div class="brand">
+  <div class="brand-logo"><i class="fa-solid fa-layer-group"></i></div>
+  <div>
+   <div class="brand-name">WebSpace</div>
+   <div class="brand-sub">Management Dashboard</div>
+  </div>
+ </div>
 
-    <div class="top-right">
-      <div class="admin-info">
-        <strong>ADMIN</strong>
-        <small>Logged in</small>
-      </div>
-      <button class="icon-btn" title="Logout" onclick="logout()">
-        <i class="fa-solid fa-right-from-bracket" style="color:#ff7886"></i>
-      </button>
-    </div>
-  </header>
+ <div class="header-right">
+  <button class="icon-btn" title="Settings" onclick="openSettings()">
+   <i class="fa-solid fa-gear"></i>
+  </button>
+  <div class="admin-label">
+   <strong>ADMIN</strong><small>Logged in</small>
+  </div>
+  <button class="icon-btn" title="Logout" onclick="askLogout()">
+   <i class="fa-solid fa-right-from-bracket" style="color:#ff7886"></i>
+  </button>
+ </div>
+</header>
 
-  <main class="main">
-    <div class="heading-row">
-      <div>
-        <h1>WebSpace</h1>
-        <div class="subtitle">Manage your website cards</div>
-      </div>
-      <button class="primary-btn" onclick="openAddModal()">
-        <i class="fa-solid fa-plus"></i> Add Website
-      </button>
-    </div>
+<main>
+ <div class="heading">
+  <div>
+   <h2>WebSpace</h2>
+   <div class="muted">Manage your website cards</div>
+  </div>
+  <button class="primary" onclick="openAdd()">
+   <i class="fa-solid fa-plus"></i> Add Website
+  </button>
+ </div>
 
-    <section class="stats">
-      <div class="stat total">
-        <div class="stat-icon"><i class="fa-solid fa-globe"></i></div>
-        <div>
-          <div class="stat-label">Total</div>
-          <div class="stat-number" id="totalCount">0</div>
-        </div>
-      </div>
-      <div class="stat active">
-        <div class="stat-icon"><i class="fa-solid fa-check"></i></div>
-        <div>
-          <div class="stat-label">Active</div>
-          <div class="stat-number" id="activeCount">0</div>
-        </div>
-      </div>
-      <div class="stat inactive">
-        <div class="stat-icon"><i class="fa-solid fa-xmark"></i></div>
-        <div>
-          <div class="stat-label">Inactive</div>
-          <div class="stat-number" id="inactiveCount">0</div>
-        </div>
-      </div>
-    </section>
+ <section class="stats">
+  <div class="stat">
+   <div class="stat-icon"><i class="fa-solid fa-globe"></i></div>
+   <div><small>Total</small><b id="totalCount">0</b></div>
+  </div>
+  <div class="stat active">
+   <div class="stat-icon"><i class="fa-solid fa-check"></i></div>
+   <div><small>Active</small><b id="activeCount">0</b></div>
+  </div>
+  <div class="stat inactive">
+   <div class="stat-icon"><i class="fa-solid fa-xmark"></i></div>
+   <div><small>Inactive</small><b id="inactiveCount">0</b></div>
+  </div>
+ </section>
 
-    <div class="toolbar">
-      <div class="filters">
-        <button class="filter-btn active" data-filter="all" onclick="setFilter('all',this)">
-          <i class="fa-solid fa-layer-group"></i> All
-        </button>
-        <button class="filter-btn" data-filter="active" onclick="setFilter('active',this)">
-          <i class="fa-solid fa-circle-check"></i> Active
-        </button>
-        <button class="filter-btn" data-filter="inactive" onclick="setFilter('inactive',this)">
-          <i class="fa-solid fa-circle-xmark"></i> Inactive
-        </button>
-      </div>
+ <div class="toolbar">
+  <div class="filters">
+   <button class="filter active" onclick="setFilter('all',this)">▦ All</button>
+   <button class="filter" onclick="setFilter('active',this)">● Active</button>
+   <button class="filter" onclick="setFilter('inactive',this)">⊗ Inactive</button>
+  </div>
+  <div class="search">
+   <i class="fa-solid fa-magnifying-glass"></i>
+   <input id="searchInput" placeholder="Search website..." oninput="render()">
+  </div>
+ </div>
 
-      <div class="search-wrap">
-        <i class="fa-solid fa-magnifying-glass"></i>
-        <input id="searchInput" type="search" placeholder="Search website..." oninput="renderWebsites()">
-      </div>
-    </div>
-
-    <section class="website-grid" id="websiteGrid">
-      <div class="message loading">
-        <i class="fa-solid fa-spinner fa-spin"></i>
-        Loading websites...
-      </div>
-    </section>
-  </main>
+ <section class="grid" id="websiteGrid">
+  <div class="empty">Loading websites...</div>
+ </section>
+</main>
 </div>
 
-<!-- ADD / EDIT WEBSITE MODAL -->
+<!-- WEBSITE FORM -->
 <div class="modal" id="websiteModal">
-  <div class="modal-box">
-    <div class="modal-head">
-      <h3 id="websiteModalTitle">Add Website</h3>
-      <button class="close-btn" onclick="closeModal('websiteModal')">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-    </div>
-
-    <input type="hidden" id="websiteId">
-
-    <div class="field">
-      <label>Website Name *</label>
-      <input id="websiteName" placeholder="Example: Movie World">
-    </div>
-
-    <div class="field">
-      <label>Website URL *</label>
-      <input id="websiteUrl" placeholder="https://example.com">
-    </div>
-
-    <div class="field">
-      <label>Logo URL</label>
-      <input id="websiteLogo" placeholder="https://example.com/logo.png">
-    </div>
-
-    <div class="form-row">
-      <div class="field">
-        <label>Category</label>
-        <input id="websiteCategory" placeholder="Movie, Local Server...">
-      </div>
-      <div class="field">
-        <label>Status</label>
-        <select id="websiteStatus">
-          <option value="Active">Active</option>
-          <option value="Inactive">Inactive</option>
-        </select>
-      </div>
-    </div>
-
-    <div class="field">
-      <label>Private Note (Admin Only)</label>
-      <textarea id="websiteNote" placeholder="Write private note..."></textarea>
-    </div>
-
-    <div class="modal-actions" style="justify-content:space-between">
-      <button class="danger-btn" id="deleteWebsiteBtn" style="display:none" onclick="deleteWebsite()">
-        <i class="fa-solid fa-trash"></i> Delete
-      </button>
-      <div style="display:flex;gap:8px;margin-left:auto">
-        <button class="secondary-btn" onclick="closeModal('websiteModal')">Cancel</button>
-        <button class="primary-btn" id="saveWebsiteBtn" onclick="saveWebsite()">
-          <i class="fa-solid fa-floppy-disk"></i> Save Website
-        </button>
-      </div>
-    </div>
+ <div class="modal-box">
+  <div class="modal-head">
+   <h3 id="websiteModalTitle">Add Website</h3>
+   <button class="close-btn" onclick="closeModal('websiteModal')">×</button>
   </div>
+
+  <input type="hidden" id="websiteId">
+
+  <div class="field">
+   <label>Website Name *</label>
+   <input id="websiteName" placeholder="Enter website name">
+  </div>
+  <div class="field">
+   <label>Website URL *</label>
+   <input id="websiteUrl" placeholder="https://example.com">
+  </div>
+  <div class="field">
+   <label>Logo URL</label>
+   <input id="websiteLogo" placeholder="https://example.com/logo.png">
+  </div>
+
+  <div class="form-row">
+   <div class="field">
+    <label>Category</label>
+    <input id="websiteCategory" placeholder="Movie, Local Server...">
+   </div>
+   <div class="field">
+    <label>Status</label>
+    <select id="websiteStatus">
+     <option>Active</option>
+     <option>Inactive</option>
+    </select>
+   </div>
+  </div>
+
+  <div class="field">
+   <label>Private Note (Admin Only)</label>
+   <textarea id="websiteNote" placeholder="Write private note..."></textarea>
+  </div>
+
+  <div class="modal-actions">
+   <button class="danger" id="deleteButton" style="display:none" onclick="askDelete()">Delete</button>
+   <div class="modal-actions-right">
+    <button class="secondary" onclick="closeModal('websiteModal')">Cancel</button>
+    <button class="primary" id="saveButton" onclick="saveWebsite()">Save Website</button>
+   </div>
+  </div>
+ </div>
 </div>
 
-<!-- SETTINGS MODAL -->
+<!-- SETTINGS -->
 <div class="modal" id="settingsModal">
-  <div class="modal-box">
-    <div class="modal-head">
-      <h3>Dashboard Settings</h3>
-      <button class="close-btn" onclick="closeModal('settingsModal')">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-    </div>
-
-    <div class="field">
-      <label>My App Name</label>
-      <input id="settingAppName" placeholder="My App">
-    </div>
-    <div class="field">
-      <label>My App Logo URL</label>
-      <input id="settingAppLogo" placeholder="https://example.com/logo.png">
-    </div>
-    <div class="field">
-      <label>My App Click Count</label>
-      <input id="settingClickCount" type="number" min="1" placeholder="5">
-    </div>
-    <div class="field">
-      <label>Admin Login Title</label>
-      <input id="settingLoginTitle" placeholder="Admin Login">
-    </div>
-    <div class="field">
-      <label>New Admin Login Code (leave blank to keep current)</label>
-      <input id="settingAdminCode" type="password" placeholder="Enter new code">
-    </div>
-
-    <div class="modal-actions">
-      <button class="secondary-btn" onclick="closeModal('settingsModal')">Cancel</button>
-      <button class="primary-btn" onclick="saveSettings()">
-        <i class="fa-solid fa-floppy-disk"></i> Save Settings
-      </button>
-    </div>
+ <div class="modal-box">
+  <div class="modal-head">
+   <h3>WebSpace Settings</h3>
+   <button class="close-btn" onclick="closeModal('settingsModal')">×</button>
   </div>
+
+  <div class="field">
+   <label>My App Name</label>
+   <input id="settingAppName">
+  </div>
+  <div class="field">
+   <label>My App Logo URL</label>
+   <input id="settingAppLogo">
+  </div>
+  <div class="field">
+   <label>My App Click Count</label>
+   <input id="settingClickCount" type="number" min="1" max="100">
+  </div>
+
+  <div class="switch-row">
+   <div>
+    <strong>Show My App</strong>
+    <small>Show or hide My App on Customer Dashboard</small>
+   </div>
+   <label class="switch">
+    <input type="checkbox" id="settingAppVisible">
+    <span class="slider"></span>
+   </label>
+  </div>
+
+  <div class="field">
+   <label>Admin Login Title</label>
+   <input id="settingLoginTitle">
+  </div>
+  <div class="field">
+   <label>New Admin Login Code (blank = keep current)</label>
+   <input id="settingAdminCode" type="password">
+  </div>
+
+  <div class="modal-actions">
+   <button class="secondary" onclick="closeModal('settingsModal')">Cancel</button>
+   <button class="primary" onclick="saveSettings()">Save Settings</button>
+  </div>
+ </div>
+</div>
+
+<!-- CUSTOM CONFIRMATION -->
+<div class="modal" id="confirmModal">
+ <div class="modal-box" style="max-width:390px">
+  <div class="confirm-box">
+   <div class="confirm-icon" id="confirmIcon">
+    <i class="fa-solid fa-circle-question"></i>
+   </div>
+   <h3 id="confirmTitle">Are you sure?</h3>
+   <p id="confirmText">Please confirm this action.</p>
+   <div class="confirm-actions">
+    <button class="secondary" onclick="closeModal('confirmModal')">Cancel</button>
+    <button class="primary" id="confirmActionButton" onclick="runConfirmation()">Confirm</button>
+   </div>
+  </div>
+ </div>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script>
-/* =========================================================
-   WEBSPACE ADMIN DASHBOARD
-   Google Apps Script API connection
-========================================================= */
+/* ================= API CONFIG ================= */
 
-const API_URL = "https://script.google.com/macros/s/AKfycbxuRA_9xrypr6gkiyyuVbKs1anHDa6NgDMG1pBJPrUQJvLWU9IEqsPfy15j_MrHm7-qJw/exec";
+const API_URL =
+"https://script.google.com/macros/s/AKfycbxuRA_9xrypr6gkiyyuVbKs1anHDa6NgDMG1pBJPrUQJvLWU9IEqsPfy15j_MrHm7-qJw/exec";
 
-let websites = [];
-let settings = {};
-let currentFilter = "all";
-let sessionToken = "";
-let inactivityTimer = null;
-let isSaving = false;
+let websites=[];
+let settings={};
+let filter="all";
+let token="";
+let idleTimer=null;
+let busy=false;
+let pendingConfirmation=null;
 
 /* ================= API HELPERS ================= */
 
 function makeToken(){
-  if(window.crypto && crypto.randomUUID){
-    return crypto.randomUUID();
-  }
-  return "ws_" + Date.now() + "_" + Math.random().toString(36).slice(2);
+ return crypto.randomUUID
+  ? crypto.randomUUID()
+  : "ws_"+Date.now()+"_"+Math.random().toString(36).slice(2);
 }
 
 function jsonp(params){
-  return new Promise((resolve,reject)=>{
-    const callbackName = "webspaceCallback_" + Date.now() + "_" +
-      Math.random().toString(36).slice(2);
+ return new Promise((resolve,reject)=>{
+  const cb="__ws_"+Date.now()+"_"+Math.random().toString(36).slice(2);
+  const script=document.createElement("script");
+  const query=new URLSearchParams({...params,callback:cb});
+  let done=false;
 
-    const script = document.createElement("script");
-    const query = new URLSearchParams({
-      ...params,
-      callback:callbackName
-    });
+  const timer=setTimeout(()=>{
+   finish();
+   reject(new Error("Server response timeout. Check Apps Script deployment."));
+  },15000);
 
-    let finished = false;
+  function finish(){
+   if(done)return;
+   done=true;
+   clearTimeout(timer);
+   delete window[cb];
+   script.remove();
+  }
 
-    const timer = setTimeout(()=>{
-      finish();
-      reject(new Error("Server response timeout. Check Apps Script deployment."));
-    },15000);
-
-    function finish(){
-      if(finished)return;
-      finished = true;
-      clearTimeout(timer);
-      delete window[callbackName];
-      script.remove();
-    }
-
-    window[callbackName] = data=>{
-      finish();
-      resolve(data);
-    };
-
-    script.onerror = ()=>{
-      finish();
-      reject(new Error("Could not connect to Google Apps Script."));
-    };
-
-    script.src = API_URL + "?" + query.toString();
-    document.body.appendChild(script);
-  });
-}
-
-async function postAction(action,data={}){
-  const payload = {
-    action,
-    ...data
+  window[cb]=data=>{
+   finish();
+   resolve(data);
   };
 
-  try{
-    await fetch(API_URL,{
-      method:"POST",
-      mode:"no-cors",
-      headers:{
-        "Content-Type":"text/plain;charset=utf-8"
-      },
-      body:JSON.stringify(payload)
-    });
+  script.onerror=()=>{
+   finish();
+   reject(new Error("Could not connect to Google Apps Script. Check Web App URL and deployment access."));
+  };
 
-    return true;
-  }catch(error){
-    console.error(error);
-    throw new Error("Could not send request to Apps Script.");
-  }
+  script.src=API_URL+"?"+query;
+  document.head.appendChild(script);
+ });
+}
+
+async function post(action,data={}){
+ await fetch(API_URL,{
+  method:"POST",
+  mode:"no-cors",
+  headers:{"Content-Type":"text/plain;charset=utf-8"},
+  body:JSON.stringify({action,...data})
+ });
 }
 
 /* ================= LOGIN ================= */
 
-async function login(){
-  const code = document.getElementById("loginCode").value.trim();
-  const errorBox = document.getElementById("loginError");
-  const button = document.getElementById("loginButton");
-
-  errorBox.style.display = "none";
-
-  if(!code){
-    showLoginError("Please enter admin login code.");
-    return;
-  }
-
-  button.disabled = true;
-  button.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Checking...';
-
-  try{
-    sessionToken = makeToken();
-
-    await postAction("login",{
-      code,
-      token:sessionToken
-    });
-
-    // Allow Apps Script time to store the session.
-    await new Promise(resolve=>setTimeout(resolve,700));
-
-    const result = await jsonp({
-      action:"getAdminData",
-      token:sessionToken
-    });
-
-    if(!result || result.success === false){
-      sessionToken = "";
-      throw new Error(result?.message || "Invalid login code or session.");
-    }
-
-    websites = Array.isArray(result.websites) ? result.websites : [];
-    settings = result.settings || {};
-
-    showDashboard();
-    renderWebsites();
-    resetInactivityTimer();
-
-    showToast("Login successful.");
-  }catch(error){
-    console.error(error);
-    sessionToken = "";
-    showLoginError(error.message || "Login failed. Please try again.");
-  }finally{
-    button.disabled = false;
-    button.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> Login to Dashboard';
-  }
+function togglePassword(){
+ const input=document.getElementById("loginCode");
+ const eye=document.getElementById("passwordEye");
+ input.type=input.type==="password"?"text":"password";
+ eye.className=input.type==="password"?"fa-solid fa-eye":"fa-solid fa-eye-slash";
 }
 
 function showLoginError(message){
-  const box = document.getElementById("loginError");
-  box.textContent = message;
-  box.style.display = "block";
+ const el=document.getElementById("loginError");
+ el.textContent=message;
+ el.style.display="block";
 }
 
-function showDashboard(){
-  document.getElementById("loginScreen").style.display = "none";
-  document.getElementById("dashboard").style.display = "block";
+async function login(){
+ const code=document.getElementById("loginCode").value.trim();
+ const button=document.getElementById("loginButton");
 
-  const title = settings.LOGIN_TITLE || settings.loginTitle || "WebSpace Admin";
-  document.getElementById("loginHeading").textContent = title;
-}
+ document.getElementById("loginError").style.display="none";
 
-function showLogin(){
-  document.getElementById("dashboard").style.display = "none";
-  document.getElementById("loginScreen").style.display = "grid";
-  document.getElementById("loginCode").value = "";
-}
+ if(!code){
+  showLoginError("Please enter your admin login code.");
+  return;
+ }
 
-/* ================= LOGOUT ================= */
+ button.disabled=true;
+ button.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Checking...';
 
-async function logout(){
-  const token = sessionToken;
-  sessionToken = "";
-  clearTimeout(inactivityTimer);
+ token=makeToken();
 
-  try{
-    if(token){
-      await postAction("logout",{token});
-    }
-  }catch(error){
-    console.warn(error);
+ try{
+  await post("login",{code,clientToken:token});
+  await new Promise(resolve=>setTimeout(resolve,650));
+
+  const data=await jsonp({
+   action:"getAdminData",
+   token
+  });
+
+  if(!data || data.success!==true){
+   throw new Error(data?.message||"Login failed. Please check your code.");
   }
 
-  showLogin();
-  showToast("Logged out.");
+  websites=Array.isArray(data.websites)?data.websites:[];
+  settings=data.settings||{};
+
+  document.getElementById("loginScreen").style.display="none";
+  document.getElementById("dashboard").style.display="block";
+
+  render();
+  resetIdle();
+  toast("Login successful.");
+
+ }catch(error){
+  token="";
+  showLoginError(error.message||"Login failed.");
+ }finally{
+  button.disabled=false;
+  button.innerHTML='<i class="fa-solid fa-right-to-bracket"></i> Login to Dashboard';
+ }
 }
 
-/* ================= SESSION TIMEOUT ================= */
-
-function resetInactivityTimer(){
-  clearTimeout(inactivityTimer);
-
-  if(!sessionToken)return;
-
-  inactivityTimer = setTimeout(()=>{
-    alert("Your session expired after 5 minutes of inactivity. Please login again.");
-    logout();
-  },5 * 60 * 1000);
+function resetIdle(){
+ clearTimeout(idleTimer);
+ if(token){
+  idleTimer=setTimeout(()=>{
+   showConfirm(
+    "Session Expired",
+    "Your admin session has expired. Please log in again.",
+    "Continue",
+    "logout"
+   );
+  },300000);
+ }
 }
 
 ["click","mousemove","keydown","scroll","touchstart"].forEach(event=>{
-  document.addEventListener(event,()=>{
-    if(sessionToken)resetInactivityTimer();
-  },{passive:true});
+ document.addEventListener(event,()=>{
+  if(token)resetIdle();
+ },{passive:true});
 });
 
-/* ================= LOAD DATA ================= */
+async function logout(){
+ const oldToken=token;
+ token="";
+ clearTimeout(idleTimer);
 
-async function loadAdminData(){
-  if(!sessionToken)return;
+ try{
+  if(oldToken)await post("logout",{token:oldToken});
+ }catch(error){}
 
-  try{
-    const result = await jsonp({
-      action:"getAdminData",
-      token:sessionToken
-    });
-
-    if(!result || result.success === false){
-      throw new Error(result?.message || "Could not load admin data.");
-    }
-
-    websites = Array.isArray(result.websites) ? result.websites : [];
-    settings = result.settings || {};
-
-    renderWebsites();
-  }catch(error){
-    console.error(error);
-    showToast(error.message || "Data load failed.",true);
-  }
+ document.getElementById("dashboard").style.display="none";
+ document.getElementById("loginScreen").style.display="grid";
+ document.getElementById("loginCode").value="";
 }
 
-/* ================= NORMALIZE DATA ================= */
+/* ================= COMMON HELPERS ================= */
 
-function isActive(item){
-  return String(item.status || "").toLowerCase() === "active";
-}
-
-function normalizeUrl(url){
-  url = String(url || "").trim();
-  if(!url)return "";
-  if(!/^https?:\/\//i.test(url)){
-    return "https://" + url;
-  }
-  return url;
-}
-
-function safeText(value){
-  return String(value ?? "");
-}
-
-/* ================= STATS ================= */
-
-function updateStats(){
-  const total = websites.length;
-  const active = websites.filter(isActive).length;
-  const inactive = total - active;
-
-  document.getElementById("totalCount").textContent = total;
-  document.getElementById("activeCount").textContent = active;
-  document.getElementById("inactiveCount").textContent = inactive;
-}
-
-/* ================= FILTER ================= */
-
-function setFilter(filter,button){
-  currentFilter = filter;
-
-  document.querySelectorAll(".filter-btn").forEach(btn=>{
-    btn.classList.remove("active");
-  });
-
-  button.classList.add("active");
-  renderWebsites();
-}
-
-/* ================= RENDER WEBSITE CARDS ================= */
-
-function renderWebsites(){
-  updateStats();
-
-  const grid = document.getElementById("websiteGrid");
-  const search = document.getElementById("searchInput").value.trim().toLowerCase();
-
-  let filtered = websites.filter(item=>{
-    const active = isActive(item);
-
-    if(currentFilter === "active" && !active)return false;
-    if(currentFilter === "inactive" && active)return false;
-
-    const searchable = [
-      item.name,
-      item.url,
-      item.category,
-      item.note
-    ].join(" ").toLowerCase();
-
-    return searchable.includes(search);
-  });
-
-  if(!filtered.length){
-    grid.innerHTML = `
-      <div class="message">
-        <i class="fa-regular fa-folder-open"></i>
-        ${websites.length ? "No matching websites found." : "No websites added yet. Click Add Website to get started."}
-      </div>`;
-    return;
-  }
-
-  grid.innerHTML = filtered.map(item=>{
-    const active = isActive(item);
-    const statusClass = active ? "active" : "inactive";
-    const statusText = active ? "Active" : "Inactive";
-    const logo = safeText(item.logo).trim();
-    const name = safeText(item.name) || "Unnamed Website";
-    const category = safeText(item.category) || "General";
-    const url = safeText(item.url);
-
-    const logoHTML = logo
-      ? `<img class="website-logo" src="${escapeHTML(logo)}" alt=""
-          onerror="this.outerHTML='<div class=&quot;logo-fallback&quot;><i class=&quot;fa-solid fa-globe&quot;></i></div>'">`
-      : `<div class="logo-fallback"><i class="fa-solid fa-globe"></i></div>`;
-
-    return `
-      <article class="website-card ${active ? "" : "inactive"}">
-        <div class="card-top">
-          ${logoHTML}
-          <div class="card-title-wrap">
-            <div class="card-title" title="${escapeHTML(name)}">${escapeHTML(name)}</div>
-            <span class="status ${statusClass}">
-              <i class="fa-solid fa-circle" style="font-size:7px"></i>
-              ${statusText}
-            </span>
-          </div>
-        </div>
-
-        <div class="card-url" title="${escapeHTML(url)}">
-          ${escapeHTML(url || "No URL added")}
-        </div>
-
-        <div class="tags">
-          <span class="tag"><i class="fa-solid fa-server"></i> ${escapeHTML(category)}</span>
-        </div>
-
-        <div class="card-actions">
-          <button class="open-btn" ${url ? "" : "disabled"} onclick="openWebsite('${escapeJS(item.id)}')">
-            <i class="fa-solid fa-arrow-up-right-from-square"></i> Open
-          </button>
-          <button class="edit-btn" title="Edit Website" onclick="editWebsite('${escapeJS(item.id)}')">
-            <i class="fa-solid fa-pen"></i>
-          </button>
-        </div>
-      </article>`;
-  }).join("");
+function isActive(website){
+ return String(website.status||"").toLowerCase()==="active";
 }
 
 function escapeHTML(value){
-  return String(value ?? "").replace(/[&<>"']/g,char=>({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#039;"
-  })[char]);
+ return String(value??"").replace(/[&<>"']/g,char=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[char]));
 }
 
 function escapeJS(value){
-  return String(value ?? "")
-    .replace(/\\/g,"\\\\")
-    .replace(/'/g,"\\'")
-    .replace(/\n/g,"\\n")
-    .replace(/\r/g,"");
+ return String(value??"")
+  .replace(/\\/g,"\\\\")
+  .replace(/'/g,"\\'")
+  .replace(/\n/g,"");
 }
 
-/* ================= OPEN WEBSITE ================= */
+/* ================= WEBSITE RENDER ================= */
+
+function render(){
+ document.getElementById("totalCount").textContent=websites.length;
+ document.getElementById("activeCount").textContent=websites.filter(isActive).length;
+ document.getElementById("inactiveCount").textContent=websites.filter(w=>!isActive(w)).length;
+
+ const query=document.getElementById("searchInput").value.toLowerCase().trim();
+
+ const list=websites.filter(w=>{
+  const status=isActive(w);
+  const filterMatch=
+   filter==="all"||
+   (filter==="active"&&status)||
+   (filter==="inactive"&&!status);
+
+  const searchMatch=[
+   w.name,w.url,w.category,w.note
+  ].join(" ").toLowerCase().includes(query);
+
+  return filterMatch&&searchMatch;
+ });
+
+ const grid=document.getElementById("websiteGrid");
+
+ if(!list.length){
+  grid.innerHTML='<div class="empty">'+
+   (websites.length?"No matching websites found.":"No websites added yet.")+
+   '</div>';
+  return;
+ }
+
+ grid.innerHTML=list.map(w=>{
+  const active=isActive(w);
+  const logo=w.logo
+   ? '<img class="logo" src="'+escapeHTML(w.logo)+'" onerror="this.style.display=\'none\'">'
+   : '<div class="logo-fallback"><i class="fa-solid fa-globe"></i></div>';
+
+  return `
+  <article class="card ${active?"":"inactive"}">
+   <div class="card-top">
+    ${logo}
+    <div class="card-info">
+     <div class="card-name">${escapeHTML(w.name||"Unnamed Website")}</div>
+     <span class="status ${active?"active":"inactive"}">
+      <i class="fa-solid fa-circle"></i>
+      ${active?"Active":"Inactive"}
+     </span>
+    </div>
+   </div>
+
+   <div class="card-url">${escapeHTML(w.url||"No URL added")}</div>
+
+   <div class="tags">
+    <span class="tag">▤ ${escapeHTML(w.category||"General")}</span>
+   </div>
+
+   <div class="card-actions">
+    <button class="open-btn" ${!w.url?"disabled":""}
+     onclick="openWebsite('${escapeJS(w.id)}')">
+     <i class="fa-solid fa-arrow-up-right-from-square"></i> Open
+    </button>
+
+    <button class="toggle-btn ${active?"go-inactive":"go-active"}"
+     title="${active?"Make Inactive":"Make Active"}"
+     onclick="askStatusChange('${escapeJS(w.id)}')">
+     <i class="fa-solid ${active?"fa-toggle-on":"fa-toggle-off"}"></i>
+    </button>
+
+    <button class="edit-btn"
+     title="Edit Website"
+     onclick="editWebsite('${escapeJS(w.id)}')">
+     <i class="fa-solid fa-pen"></i>
+    </button>
+   </div>
+  </article>`;
+ }).join("");
+}
+
+function setFilter(value,button){
+ filter=value;
+ document.querySelectorAll(".filter").forEach(el=>el.classList.remove("active"));
+ button.classList.add("active");
+ render();
+}
 
 function openWebsite(id){
-  const item = websites.find(w=>String(w.id) === String(id));
-  if(!item || !item.url)return;
+ const website=websites.find(w=>String(w.id)===String(id));
+ if(!website?.url)return;
 
-  const url = normalizeUrl(item.url);
-  window.open(url,"_blank","noopener,noreferrer");
+ let url=website.url;
+ if(!/^https?:\/\//i.test(url))url="https://"+url;
+
+ window.open(url,"_blank","noopener,noreferrer");
 }
 
-/* ================= MODAL HELPERS ================= */
+/* ================= MODALS ================= */
 
 function openModal(id){
-  document.getElementById(id).classList.add("show");
+ document.getElementById(id).classList.add("show");
 }
 
 function closeModal(id){
-  document.getElementById(id).classList.remove("show");
+ document.getElementById(id).classList.remove("show");
 }
 
 document.querySelectorAll(".modal").forEach(modal=>{
-  modal.addEventListener("click",event=>{
-    if(event.target === modal){
-      modal.classList.remove("show");
-    }
-  });
+ modal.addEventListener("click",event=>{
+  if(event.target===modal)modal.classList.remove("show");
+ });
 });
 
-/* ================= ADD WEBSITE ================= */
+/* ================= CUSTOM CONFIRM ================= */
 
-function openAddModal(){
-  document.getElementById("websiteModalTitle").textContent = "Add Website";
-  document.getElementById("websiteId").value = "";
-  document.getElementById("websiteName").value = "";
-  document.getElementById("websiteUrl").value = "";
-  document.getElementById("websiteLogo").value = "";
-  document.getElementById("websiteCategory").value = "";
-  document.getElementById("websiteStatus").value = "Active";
-  document.getElementById("websiteNote").value = "";
+function showConfirm(title,message,buttonText,action,icon="fa-circle-question",color=""){
+ document.getElementById("confirmTitle").textContent=title;
+ document.getElementById("confirmText").textContent=message;
+ document.getElementById("confirmActionButton").textContent=buttonText;
 
-  document.getElementById("deleteWebsiteBtn").style.display = "none";
-  document.getElementById("saveWebsiteBtn").innerHTML =
-    '<i class="fa-solid fa-floppy-disk"></i> Save Website';
+ const iconBox=document.getElementById("confirmIcon");
+ iconBox.className="confirm-icon "+color;
+ iconBox.innerHTML='<i class="fa-solid '+icon+'"></i>';
 
-  openModal("websiteModal");
+ pendingConfirmation=action;
+ openModal("confirmModal");
 }
 
-/* ================= EDIT WEBSITE ================= */
+async function runConfirmation(){
+ const action=pendingConfirmation;
+ pendingConfirmation=null;
+ closeModal("confirmModal");
+
+ if(typeof action==="function"){
+  await action();
+ }else if(action==="logout"){
+  await logout();
+ }
+}
+
+/* ================= ACTIVE / INACTIVE ================= */
+
+function askStatusChange(id){
+ const website=websites.find(w=>String(w.id)===String(id));
+ if(!website)return;
+
+ const currentlyActive=isActive(website);
+ const nextStatus=currentlyActive?"Inactive":"Active";
+
+ showConfirm(
+  currentlyActive?"Make Website Inactive?":"Make Website Active?",
+  '"'+(website.name||"This website")+'" will be changed to '+nextStatus+'. Do you want to continue?',
+  "Yes, "+nextStatus,
+  ()=>changeStatus(id,nextStatus),
+  currentlyActive?"fa-toggle-off":"fa-toggle-on",
+  currentlyActive?"red":"green"
+ );
+}
+
+async function changeStatus(id,status){
+ if(busy)return;
+ const website=websites.find(w=>String(w.id)===String(id));
+ if(!website)return;
+
+ busy=true;
+
+ try{
+  const updated={...website,status};
+  await post("updateWebsite",{token,website:updated});
+  await refresh();
+  toast("Website is now "+status+".");
+ }catch(error){
+  toast(error.message||"Status update failed.",true);
+ }finally{
+  busy=false;
+ }
+}
+
+/* ================= ADD / EDIT ================= */
+
+function openAdd(){
+ document.getElementById("websiteModalTitle").textContent="Add Website";
+ document.getElementById("websiteId").value="";
+
+ [
+  "websiteName","websiteUrl","websiteLogo",
+  "websiteCategory","websiteNote"
+ ].forEach(id=>document.getElementById(id).value="");
+
+ document.getElementById("websiteStatus").value="Active";
+ document.getElementById("deleteButton").style.display="none";
+
+ openModal("websiteModal");
+}
 
 function editWebsite(id){
-  const item = websites.find(w=>String(w.id) === String(id));
-  if(!item)return;
+ const w=websites.find(x=>String(x.id)===String(id));
+ if(!w)return;
 
-  document.getElementById("websiteModalTitle").textContent = "Edit Website";
-  document.getElementById("websiteId").value = item.id || "";
-  document.getElementById("websiteName").value = item.name || "";
-  document.getElementById("websiteUrl").value = item.url || "";
-  document.getElementById("websiteLogo").value = item.logo || "";
-  document.getElementById("websiteCategory").value = item.category || "";
-  document.getElementById("websiteStatus").value =
-    isActive(item) ? "Active" : "Inactive";
-  document.getElementById("websiteNote").value = item.note || "";
+ document.getElementById("websiteModalTitle").textContent="Edit Website";
+ document.getElementById("websiteId").value=w.id||"";
+ document.getElementById("websiteName").value=w.name||"";
+ document.getElementById("websiteUrl").value=w.url||"";
+ document.getElementById("websiteLogo").value=w.logo||"";
+ document.getElementById("websiteCategory").value=w.category||"";
+ document.getElementById("websiteStatus").value=isActive(w)?"Active":"Inactive";
+ document.getElementById("websiteNote").value=w.note||"";
 
-  document.getElementById("deleteWebsiteBtn").style.display = "inline-block";
-  document.getElementById("saveWebsiteBtn").innerHTML =
-    '<i class="fa-solid fa-floppy-disk"></i> Update Website';
-
-  openModal("websiteModal");
+ document.getElementById("deleteButton").style.display="inline-block";
+ openModal("websiteModal");
 }
-
-/* ================= SAVE WEBSITE ================= */
 
 async function saveWebsite(){
-  if(isSaving)return;
+ if(busy)return;
 
-  const id = document.getElementById("websiteId").value.trim();
-  const name = document.getElementById("websiteName").value.trim();
-  const url = document.getElementById("websiteUrl").value.trim();
-  const logo = document.getElementById("websiteLogo").value.trim();
-  const category = document.getElementById("websiteCategory").value.trim();
-  const status = document.getElementById("websiteStatus").value;
-  const note = document.getElementById("websiteNote").value.trim();
+ const id=document.getElementById("websiteId").value.trim();
 
-  if(!name || !url){
-    showToast("Website name and URL are required.",true);
-    return;
+ const website={
+  id,
+  name:document.getElementById("websiteName").value.trim(),
+  url:document.getElementById("websiteUrl").value.trim(),
+  logo:document.getElementById("websiteLogo").value.trim(),
+  category:document.getElementById("websiteCategory").value.trim()||"General",
+  status:document.getElementById("websiteStatus").value,
+  note:document.getElementById("websiteNote").value.trim()
+ };
+
+ if(!website.name||!website.url){
+  toast("Website name and URL are required.",true);
+  return;
+ }
+
+ if(!/^https?:\/\//i.test(website.url)){
+  website.url="https://"+website.url;
+ }
+
+ busy=true;
+ const button=document.getElementById("saveButton");
+ button.disabled=true;
+ button.textContent="Saving...";
+
+ try{
+  if(id){
+   await post("updateWebsite",{token,website});
+  }else{
+   delete website.id;
+   await post("addWebsite",{token,website});
   }
 
-  const website = {
-    id,
-    name,
-    url:normalizeUrl(url),
-    logo,
-    category,
-    status,
-    note
-  };
+  closeModal("websiteModal");
+  await refresh();
+  toast(id?"Website updated successfully.":"Website added successfully.");
 
-  isSaving = true;
-  const button = document.getElementById("saveWebsiteBtn");
-  button.disabled = true;
-  button.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving...';
-
-  try{
-    if(id){
-      await postAction("updateWebsite",{
-        token:sessionToken,
-        website
-      });
-    }else{
-      delete website.id;
-      await postAction("addWebsite",{
-        token:sessionToken,
-        website
-      });
-    }
-
-    closeModal("websiteModal");
-    showToast(id ? "Website update request sent." : "Website add request sent.");
-
-    await new Promise(resolve=>setTimeout(resolve,800));
-    await loadAdminData();
-
-  }catch(error){
-    showToast(error.message || "Could not save website.",true);
-  }finally{
-    isSaving = false;
-    button.disabled = false;
-    button.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Save Website';
-  }
+ }catch(error){
+  toast(error.message||"Save failed.",true);
+ }finally{
+  busy=false;
+  button.disabled=false;
+  button.textContent="Save Website";
+ }
 }
 
-/* ================= DELETE WEBSITE ================= */
+/* ================= DELETE ================= */
 
-async function deleteWebsite(){
-  const id = document.getElementById("websiteId").value.trim();
-  if(!id)return;
+function askDelete(){
+ const id=document.getElementById("websiteId").value;
+ const website=websites.find(w=>String(w.id)===String(id));
+ if(!id)return;
 
-  const item = websites.find(w=>String(w.id) === String(id));
-  const name = item?.name || "this website";
+ closeModal("websiteModal");
 
-  if(!confirm(`Are you sure you want to delete "${name}"?`))return;
+ showConfirm(
+  "Delete Website?",
+  'Are you sure you want to permanently delete "'+(website?.name||"this website")+'"? This action cannot be undone.',
+  "Yes, Delete",
+  ()=>deleteWebsite(id),
+  "fa-trash",
+  "red"
+ );
+}
 
-  try{
-    await postAction("deleteWebsite",{
-      token:sessionToken,
-      id
-    });
+async function deleteWebsite(id){
+ if(busy)return;
+ busy=true;
 
-    closeModal("websiteModal");
-    showToast("Delete request sent.");
-
-    await new Promise(resolve=>setTimeout(resolve,800));
-    await loadAdminData();
-
-  }catch(error){
-    showToast(error.message || "Delete failed.",true);
-  }
+ try{
+  await post("deleteWebsite",{token,id});
+  await refresh();
+  toast("Website deleted successfully.");
+ }catch(error){
+  toast(error.message||"Delete failed.",true);
+ }finally{
+  busy=false;
+ }
 }
 
 /* ================= SETTINGS ================= */
 
 function openSettings(){
-  document.getElementById("settingAppName").value =
-    settings.MY_APP_NAME || settings.myAppName || "My App";
+ document.getElementById("settingAppName").value=settings.MY_APP_NAME||"My App";
+ document.getElementById("settingAppLogo").value=settings.MY_APP_LOGO||"";
+ document.getElementById("settingClickCount").value=settings.MY_APP_CLICK_COUNT||"5";
 
-  document.getElementById("settingAppLogo").value =
-    settings.MY_APP_LOGO || settings.myAppLogo || "";
+ document.getElementById("settingAppVisible").checked=
+  String(settings.MY_APP_VISIBLE??"true").toLowerCase()!=="false";
 
-  document.getElementById("settingClickCount").value =
-    settings.MY_APP_CLICK_COUNT || settings.myAppClickCount || "5";
+ document.getElementById("settingLoginTitle").value=
+  settings.LOGIN_TITLE||"WebSpace Admin";
 
-  document.getElementById("settingLoginTitle").value =
-    settings.LOGIN_TITLE || settings.loginTitle || "WebSpace Admin";
+ document.getElementById("settingAdminCode").value="";
 
-  document.getElementById("settingAdminCode").value = "";
-
-  openModal("settingsModal");
+ openModal("settingsModal");
 }
 
 async function saveSettings(){
-  const appName = document.getElementById("settingAppName").value.trim();
-  const appLogo = document.getElementById("settingAppLogo").value.trim();
-  const clickCount = document.getElementById("settingClickCount").value.trim();
-  const loginTitle = document.getElementById("settingLoginTitle").value.trim();
-  const adminCode = document.getElementById("settingAdminCode").value.trim();
+ const newSettings={
+  MY_APP_NAME:document.getElementById("settingAppName").value.trim()||"My App",
+  MY_APP_LOGO:document.getElementById("settingAppLogo").value.trim(),
+  MY_APP_CLICK_COUNT:document.getElementById("settingClickCount").value||"5",
+  MY_APP_VISIBLE:document.getElementById("settingAppVisible").checked,
+  LOGIN_TITLE:document.getElementById("settingLoginTitle").value.trim()||"WebSpace Admin"
+ };
 
-  const updatedSettings = {
-    MY_APP_NAME:appName || "My App",
-    MY_APP_LOGO:appLogo,
-    MY_APP_CLICK_COUNT:clickCount || "5",
-    LOGIN_TITLE:loginTitle || "WebSpace Admin"
-  };
+ const newCode=document.getElementById("settingAdminCode").value.trim();
+ if(newCode)newSettings.ADMIN_LOGIN_CODE=newCode;
 
-  if(adminCode){
-    updatedSettings.ADMIN_LOGIN_CODE = adminCode;
-  }
+ try{
+  await post("updateSettings",{token,settings:newSettings});
+  settings={...settings,...newSettings};
+  closeModal("settingsModal");
+  await refresh();
+  toast("Settings saved successfully.");
+ }catch(error){
+  toast(error.message||"Settings save failed.",true);
+ }
+}
 
-  try{
-    await postAction("updateSettings",{
-      token:sessionToken,
-      settings:updatedSettings
-    });
+/* ================= REFRESH ================= */
 
-    settings = {...settings,...updatedSettings};
-    closeModal("settingsModal");
-    showToast("Settings update request sent.");
+async function refresh(){
+ const data=await jsonp({
+  action:"getAdminData",
+  token
+ });
 
-    await new Promise(resolve=>setTimeout(resolve,700));
-    await loadAdminData();
+ if(!data||data.success!==true){
+  throw new Error(data?.message||"Could not reload website data.");
+ }
 
-  }catch(error){
-    showToast(error.message || "Settings update failed.",true);
-  }
+ websites=Array.isArray(data.websites)?data.websites:[];
+ settings=data.settings||{};
+ render();
 }
 
 /* ================= TOAST ================= */
 
 let toastTimer;
 
-function showToast(message,isError=false){
-  const toast = document.getElementById("toast");
-  toast.textContent = message;
-  toast.className = "toast" + (isError ? " error" : "");
-  toast.style.display = "block";
+function toast(message,error=false){
+ const element=document.getElementById("toast");
+ element.textContent=message;
+ element.className="toast"+(error?" error":"");
+ element.style.display="block";
 
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(()=>{
-    toast.style.display = "none";
-  },3200);
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>{
+  element.style.display="none";
+ },3200);
 }
 
 /* ================= KEYBOARD ================= */
 
 document.getElementById("loginCode").addEventListener("keydown",event=>{
-  if(event.key === "Enter")login();
+ if(event.key==="Enter")login();
 });
 
 document.addEventListener("keydown",event=>{
-  if(event.key === "Escape"){
-    document.querySelectorAll(".modal.show").forEach(modal=>{
-      modal.classList.remove("show");
-    });
-  }
-});
-
-/* ================= SETTINGS ACCESS =================
-   Use the keyboard shortcut Ctrl + Shift + S to open settings.
-===================================================== */
-
-document.addEventListener("keydown",event=>{
-  if(event.ctrlKey && event.shiftKey && event.key.toLowerCase() === "s"){
-    event.preventDefault();
-    if(sessionToken)openSettings();
-  }
+ if(event.key==="Escape"){
+  document.querySelectorAll(".modal.show").forEach(modal=>{
+   modal.classList.remove("show");
+  });
+ }
 });
 </script>
-
 </body>
 </html>
